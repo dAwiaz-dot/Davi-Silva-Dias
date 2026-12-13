@@ -1,6 +1,7 @@
 import Icon from '../ui/Icon'
-import ProjectCover from './ProjectCover'
-import { categories, type Project } from '../../data/projects'
+import BrowserFrame from '../ui/BrowserFrame'
+import Spotlight from '../ui/Spotlight'
+import type { Project } from '../../data/projects'
 
 interface Props {
   project: Project
@@ -8,65 +9,47 @@ interface Props {
 }
 
 export default function ProjectCard({ project, onOpen }: Props) {
-  const category = categories.find((c) => c.id === project.category)?.label
   return (
-    <article className={`group glass card-hover ${project.featured ? 'ring-1 ring-accent/20' : ''} flex h-full flex-col overflow-hidden rounded-3xl`}>
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/5">
-        <ProjectCover project={project} />
-        {project.featured && (
-          <span className="glass absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] text-zinc-100">
-            <Icon name="star" className="size-3.5 text-accent" />
-            Destaque
-          </span>
-        )}
-      </div>
+    <Spotlight as="article" className="group glass card-hover flex h-full flex-col rounded-[1.75rem] p-3 sm:p-4">
+      <button
+        type="button"
+        onClick={() => onOpen(project)}
+        className="block w-full rounded-2xl text-left"
+        aria-label={`Abrir case: ${project.title}`}
+        tabIndex={-1}
+      >
+        <BrowserFrame src={project.image} alt={project.imageAlt} domain={project.domain} />
+      </button>
 
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[11px] text-zinc-400">{category}</span>
-          {project.status === 'em-andamento' && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 px-2.5 py-1 font-mono text-[11px] text-amber-200/80">
-              <span className="animate-pulse-dot size-1.5 rounded-full bg-amber-300" aria-hidden="true" />
-              Em andamento
-            </span>
-          )}
-          {project.year && <span className="ml-auto font-mono text-xs text-zinc-600">{project.year}</span>}
+      <div className="flex flex-1 flex-col px-3 pt-6 pb-3 sm:px-4">
+        <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span className="text-accent/90">{project.label}</span>
+          {project.year && <span className="text-zinc-600">{project.year}</span>}
         </div>
 
-        <h3 className="mt-4 text-xl font-semibold">{project.title}</h3>
-        {project.client && <p className="mt-1 text-xs text-zinc-500">{project.client}</p>}
-        <p className="mt-2 text-sm leading-relaxed">{project.summary}</p>
+        <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
+        <p className="mt-1 text-sm text-zinc-500">{project.client}</p>
+        <p className="mt-4 text-[15px] leading-relaxed">{project.summary}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias e áreas">
           {project.tech.map((t) => (
-            <li key={t} className="rounded-md bg-white/[0.04] px-2 py-1 font-mono text-[11px] text-zinc-400">
+            <li key={t} className="rounded-md border border-white/5 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-400">
               {t}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        <div className="mt-auto pt-7">
           <button
             type="button"
             onClick={() => onOpen(project)}
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-zinc-50 px-5 text-sm font-medium text-ink-950 transition-colors hover:bg-white"
           >
             Ver projeto
-            <Icon name="arrowUpRight" className="size-4" />
+            <Icon name="arrowUpRight" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
-          {project.codeUrl && (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 text-sm text-zinc-200 transition-colors hover:border-white/25"
-            >
-              <Icon name="github" className="size-4" />
-              Ver código
-            </a>
-          )}
         </div>
       </div>
-    </article>
+    </Spotlight>
   )
 }

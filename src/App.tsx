@@ -2,13 +2,14 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import WhatsAppFloat from './components/layout/WhatsAppFloat'
 import Hero from './components/sections/Hero'
+import Services from './components/sections/Services'
+import Projects from './components/sections/Projects'
 import About from './components/sections/About'
 import Skills from './components/sections/Skills'
-import Projects from './components/sections/Projects'
-import Services from './components/sections/Services'
 import Timeline from './components/sections/Timeline'
 import Contact from './components/sections/Contact'
 
+/** Ordem pensada para o visitante: quem é → o que faz → prova (projetos) → sobre → contato. */
 export default function App() {
   return (
     <>
@@ -21,10 +22,10 @@ export default function App() {
       <Navbar />
       <main id="conteudo">
         <Hero />
+        <Services />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
-        <Services />
         <Timeline />
         <Contact />
       </main>

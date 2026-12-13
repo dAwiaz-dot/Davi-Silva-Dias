@@ -1,53 +1,37 @@
 /**
- * INFORMAÇÕES PESSOAIS E LINKS
- * Tudo que é seu (nome, textos, foto, contatos) fica aqui.
- * Campo vazio ('') = item escondido no site publicado.
+ * PERFIL
+ * Nome, textos de apresentação, foto e localização.
+ * Contatos e redes ficam em socials.ts.
  */
 export const profile = {
   name: 'Davi Silva Dias',
   firstName: 'Davi',
   role: 'Desenvolvedor Web & Soluções Digitais',
-
-  country: 'Brasil',
   city: 'Alfenas, MG',
+  country: 'Brasil',
 
-  /** Foto: coloque em /public/images/davi.jpg e troque para '/images/davi.jpg'.
-   *  Vazio = placeholder com as iniciais "DS". */
+  /** Foto vertical (ex.: 900x1125). Coloque em /public/images/ e troque para '/images/davi.jpg'.
+   *  Vazio = monograma "DS" no lugar. */
   photo: '', // TODO: preencher
 
-  heroDescription:
-    'Crio sites e sistemas para negócios reais — e cuido do marketing que leva tudo isso até o cliente: anúncios, tráfego pago e páginas de vendas.',
+  /** Primeira tela */
+  headline: 'Transformo ideias em sites, sistemas e soluções digitais.',
+  description:
+    'Desenvolvo sites, sistemas e aplicações web para empresas — e cuido do marketing digital e do tráfego pago que levam clientes até eles.',
 
+  /** Provas rápidas abaixo dos botões (somente fatos). */
+  highlights: ['15 sites entregues para clientes', 'Sistema próprio em uso numa loja', 'Tráfego pago para negócios locais'],
+
+  /** Seção "Um pouco sobre mim" */
   about: [
-    'Sou o Davi, estudante de Ciência da Computação. Atendo clientes reais, principalmente negócios locais e profissionais liberais — da área odontológica, do marketing digital e do varejo de moda.',
-    'Meu trabalho vai do código até o marketing: já desenvolvi 15 sites para clientes, crio sistemas sob medida e cuido de anúncios, tráfego pago e textos para páginas de vendas.',
-    'Gosto de resolver problemas práticos de negócio com tecnologia — controle de estoque, impressão de etiquetas, atendimento automatizado. E uso ferramentas de inteligência artificial no processo, como em automações, para entregar com mais velocidade e qualidade.',
+    'Sou o Davi, de Alfenas-MG, estudante de Ciência da Computação. Me interesso por tecnologia, desenvolvimento web e programação — e principalmente por usar isso para resolver problemas reais de negócio.',
+    'Já desenvolvi projetos próprios e trabalhos para empresas: sites para clínicas, comércio local e prestadores de serviço, um sistema de gestão que roda na loja da minha família e campanhas de anúncios para negócios locais.',
+    'Trabalho do código ao marketing. Uso ferramentas de inteligência artificial no processo para entregar com mais agilidade, sem abrir mão do cuidado com cada detalhe.',
   ],
 
-  /** Áreas exibidas em destaque na seção "Sobre". */
-  focusAreas: [
-    'Sites e landing pages',
-    'Sistemas para pequenos negócios',
-    'Tráfego pago e anúncios',
-    'Copy e páginas de vendas',
-    'Automação com IA',
+  facts: [
+    { label: 'Formação', value: 'Ciência da Computação · Unifenas' },
+    { label: 'Base', value: 'Alfenas, MG' },
+    { label: 'Atuação', value: 'Sites, sistemas e tráfego pago' },
   ],
-
-  contact: {
-    /** Só números, com DDI e DDD. Ex.: '5535999999999' */
-    whatsapp: '5535998731086',
-    whatsappMessage: 'Olá, Davi! Vi seu portfólio e quero conversar sobre um projeto.',
-    email: 'davl.diassocial@gmail.com',
-    instagram: 'https://instagram.com/davl_sllva',
-    github: 'https://github.com/dAwiaz-dot',
-    linkedin: 'https://www.linkedin.com/in/davi-silva-dias-6b5a16394/',
-  },
 }
-
-/** Texto de localização: "Cidade, Brasil" ou só "Brasil". */
-export const locationLabel = [profile.city, profile.country].filter(Boolean).join(' · ')
-
-export const whatsappUrl = (message = profile.contact.whatsappMessage) =>
-  profile.contact.whatsapp
-    ? `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(message)}`
-    : ''

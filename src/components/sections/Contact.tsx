@@ -1,73 +1,64 @@
 import Reveal from '../ui/Reveal'
 import Button from '../ui/Button'
-import DevHint from '../ui/DevHint'
 import Icon from '../ui/Icon'
-import { profile, whatsappUrl } from '../../data/profile'
-import { getSocials } from '../../lib/socials'
+import { contact, getSocials, whatsappUrl } from '../../data/socials'
 
 export default function Contact() {
-  const socials = getSocials()
   const wa = whatsappUrl()
+  const channels = getSocials()
 
   return (
-    <section id="contato" aria-labelledby="contato-title" className="py-24 md:py-36">
+    <section id="contato" aria-labelledby="contato-title" className="py-24 md:py-32">
       <div className="container-page">
-        <Reveal className="glass relative overflow-hidden rounded-[2rem] p-7 sm:p-12 lg:p-16">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-accent/10 blur-[100px]" />
+        <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-ink-800 to-ink-950 p-7 sm:p-12 lg:p-16">
+          <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-50" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-accent/[0.1] blur-[120px]" />
 
-          <div className="relative grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
-                <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-                Contato
-              </p>
-              <h2 id="contato-title" className="text-3xl font-semibold leading-tight sm:text-5xl">
-                Vamos tirar seu projeto do papel?
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed sm:text-lg">
-                Conta o que você precisa — um site, um sistema ou mais clientes chegando. Eu respondo e a gente vê o melhor caminho.
-              </p>
+          <div className="relative mx-auto max-w-2xl text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Contato</p>
+            <h2 id="contato-title" className="mt-5 text-4xl font-semibold leading-[1.05] sm:text-6xl">
+              Vamos trabalhar juntos?
+            </h2>
+            <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed sm:text-lg">
+              Tem uma ideia, projeto ou negócio que precisa de uma solução digital? Entre em contato comigo.
+            </p>
+
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               {wa && (
-                <Button href={wa} className="mt-8 w-full sm:w-auto">
+                <Button href={wa} className="min-h-14 px-8 text-base">
                   <Icon name="whatsapp" className="size-5" />
-                  Chamar no WhatsApp
+                  Falar comigo pelo WhatsApp
                 </Button>
               )}
-              {!wa && profile.contact.email && (
-                <Button href={`mailto:${profile.contact.email}`} className="mt-8 w-full sm:w-auto">
+              {contact.email && (
+                <Button href={`mailto:${contact.email}`} variant="ghost" className="min-h-14 px-8 text-base">
                   <Icon name="mail" className="size-5" />
                   Enviar e-mail
                 </Button>
               )}
             </div>
-
-            <div className="content-start">
-            <ul className="grid gap-3">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target={s.href.startsWith('mailto:') ? undefined : '_blank'}
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-white/5 bg-ink-950/50 p-4 transition-all duration-300 hover:border-white/15 hover:bg-ink-950/80"
-                  >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-300 transition-colors group-hover:text-accent">
-                      <Icon name={s.icon} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm text-zinc-100">{s.label}</span>
-                      <span className="block truncate text-xs text-zinc-500">{s.display}</span>
-                    </span>
-                    <Icon name="arrowUpRight" className="size-4 text-zinc-600 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
-                  </a>
-                </li>
-              ))}
-              </ul>
-              <DevHint className="mt-3">
-                Contatos vazios ficam escondidos. Preencha WhatsApp, e-mail, Instagram e LinkedIn em src/data/profile.ts
-              </DevHint>
-            </div>
           </div>
+
+          <ul className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {channels.map((s) => (
+              <li key={s.key}>
+                <a
+                  href={s.href}
+                  target={s.key === 'email' ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  className="group flex h-full items-center gap-3 rounded-2xl border border-white/5 bg-ink-950/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/15"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-300 transition-colors group-hover:text-accent">
+                    <Icon name={s.icon} className="size-[18px]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-zinc-100">{s.label}</span>
+                    <span className="block truncate text-xs text-zinc-500">{s.display}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

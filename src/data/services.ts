@@ -1,55 +1,37 @@
 import type { IconName } from '../components/ui/Icon'
 
+/** SEÇÃO "O QUE EU FAÇO" */
 export interface Service {
   title: string
   description: string
   icon: IconName
+  /** Exemplos concretos do que entra no serviço. */
+  items: string[]
 }
 
 export const services: Service[] = [
   {
-    title: 'Criação de Sites',
-    description: 'Sites institucionais rápidos, bem resolvidos no celular e fáceis de encontrar no Google.',
-    icon: 'globe',
-  },
-  {
-    title: 'Landing Pages',
-    description: 'Páginas com um objetivo só: transformar visita em contato, com chamada clara para o WhatsApp.',
-    icon: 'target',
-  },
-  {
     title: 'Desenvolvimento Web',
-    description: 'Aplicações e páginas web feitas sob medida, com código organizado e fácil de manter.',
-    icon: 'code',
+    description: 'Criação de sites modernos, responsivos e personalizados.',
+    icon: 'globe',
+    items: ['Sites institucionais', 'Landing pages', 'Pedidos online'],
   },
   {
-    title: 'Sistemas sob Medida',
-    description: 'Sistemas para pequenos negócios, como gestão de loja, controle de estoque e impressão de etiquetas.',
+    title: 'Sistemas & Aplicações',
+    description: 'Desenvolvimento de sistemas e soluções digitais de acordo com as necessidades do projeto.',
     icon: 'box',
-  },
-  {
-    title: 'Gestão de Tráfego Pago',
-    description: 'Copy, criativos, publicação e acompanhamento de campanhas.',
-    icon: 'chart',
+    items: ['Gestão de loja', 'Controle de estoque', 'Automação no WhatsApp'],
   },
   {
     title: 'Marketing Digital',
-    description: 'Materiais de divulgação, comunicação com clientes e estratégia para manter a marca presente.',
+    description: 'Criação de estratégias e materiais para fortalecer a presença digital de empresas.',
     icon: 'megaphone',
+    items: ['Redes sociais', 'Criativos', 'Copy para páginas de vendas'],
   },
   {
-    title: 'Copy para Páginas de Vendas',
-    description: 'Textos persuasivos para páginas, anúncios e redes sociais.',
-    icon: 'pen',
-  },
-  {
-    title: 'Automação com IA',
-    description: 'Atendimento e processos automatizados, por exemplo no WhatsApp.',
-    icon: 'bot',
-  },
-  {
-    title: 'Soluções Digitais',
-    description: 'Site, sistema e divulgação trabalhando juntos para o mesmo objetivo do negócio.',
-    icon: 'spark',
+    title: 'Tráfego Pago',
+    description: 'Criação, configuração e gerenciamento de campanhas de anúncios.',
+    icon: 'chart',
+    items: ['Meta Ads', 'Google Ads', 'Acompanhamento de campanhas'],
   },
 ]

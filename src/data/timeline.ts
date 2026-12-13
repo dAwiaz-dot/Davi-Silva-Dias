@@ -31,7 +31,6 @@ export const timeline: TimelineItem[] = [
     place: 'Nana Modas',
     period: '2026',
     description: 'Sistema de gestão da loja em C# / .NET, com impressão de etiquetas em impressora térmica.',
-    url: 'https://github.com/dAwiaz-dot/Programa-Loja',
   },
   {
     type: 'trabalho',

@@ -1,171 +1,210 @@
 /**
  * PROJETOS
  * Para adicionar um projeto: copie um dos modelos comentados no fim do arquivo,
- * cole dentro da lista `projects` e edite.
- * Imagens: coloque em /public/images/projetos/ e use '/images/projetos/arquivo.webp'
- * (prefira .webp, ~1200x750). Sem imagem, o card gera uma capa automática.
- * Categorias sem nenhum projeto têm o filtro escondido automaticamente.
+ * cole dentro da lista `projects` e edite. Nada mais precisa mudar.
+ *
+ * Imagens: /public/images/projetos/ (prefira .jpg/.webp com ~1200x750).
+ * Galeria: lista de imagens que aparecem no case do projeto.
+ * Campo vazio ou ausente = não aparece no site.
  */
-export type Category = 'sites' | 'programacao' | 'marketing' | 'conteudo' | 'outros'
+export type Category = 'sistemas' | 'sites' | 'trafego'
 
-export const categories: { id: Category | 'todos'; label: string }[] = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'sites', label: 'Sites' },
-  { id: 'programacao', label: 'Programação' },
-  { id: 'marketing', label: 'Marketing' },
-  { id: 'conteudo', label: 'Conteúdo Digital' },
-  { id: 'outros', label: 'Outros' },
-]
+export const categoryLabels: Record<Category, string> = {
+  sistemas: 'Sistemas',
+  sites: 'Sites',
+  trafego: 'Tráfego & Marketing',
+}
 
-export type ProjectStatus = 'concluido' | 'em-andamento'
+export interface GalleryImage {
+  src: string
+  alt: string
+  /** 'square' para criativos 1:1, 'wide' para telas. Padrão: 'wide'. */
+  shape?: 'square' | 'wide'
+}
 
 export interface Project {
   id: string
+  /** Nome simples do projeto/cliente. */
   title: string
-  category: Category
-  /** Cliente ou negócio atendido. */
-  client?: string
-  /** Frase curta que aparece no card. */
+  /** Linha curta abaixo do nome (tipo de negócio, cidade). */
+  client: string
+  categories: Category[]
+  /** Rótulo da categoria no card, ex.: 'Desenvolvimento de Software'. */
+  label: string
   summary: string
-  /** Texto completo (aparece ao clicar em "Ver projeto"). */
   description?: string
+  /** Problema que o projeto resolve. */
+  problem?: string
   goal?: string
-  /** Tecnologias ou ferramentas usadas. */
-  tech: string[]
+  /** "O que foi feito" no case. */
+  work?: string[]
   features?: string[]
-  /** Itens ainda em estudo/desenvolvimento (aparecem marcados como tal). */
+  /** Itens em estudo/desenvolvimento. */
   inDevelopment?: string[]
-  /** Resultados para divulgar. Deixe vazio enquanto não tiver números. */
-  results?: string[]
-  status?: ProjectStatus
-  /** Aparece primeiro na lista e com selo "Destaque". */
-  featured?: boolean
-  image?: string
+  tech: string[]
+  status?: string
+  year?: string
+  image: string
+  imageAlt: string
+  /** Domínio mostrado na barra do navegador da imagem. */
+  domain?: string
+  gallery?: GalleryImage[]
   liveUrl?: string
-  /** Texto do botão do link (padrão: "Acessar projeto"). */
   liveLabel?: string
-  /** Observação mostrada junto do link. */
-  liveNote?: string
   codeUrl?: string
   instagramUrl?: string
-  year?: string
+  /** Resultados para divulgar. Deixe vazio enquanto não tiver números. */
+  results?: string[]
+  /** Projeto em destaque: aparece em bloco grande acima da lista. */
+  featured?: boolean
   hidden?: boolean
 }
 
 export const projects: Project[] = [
   {
     id: 'programa-loja',
-    title: 'Nana Modas',
-    category: 'programacao',
-    client: 'Programa-Loja · sistema da loja de roupas',
-    summary: 'Sistema de gestão da Nana Modas, com impressão de etiquetas de produtos em impressora térmica.',
+    title: 'Programa-Loja',
+    client: 'Nana Modas · loja de roupas',
+    categories: ['sistemas'],
+    label: 'Desenvolvimento de Software',
+    summary: 'Sistema de gestão desenvolvido para a operação do dia a dia de uma loja de roupas.',
     description:
-      'Sistema de gestão desenvolvido para a Nana Modas, loja de roupas da minha família. Ajuda na operação do dia a dia da loja e sigo mantendo e evoluindo o sistema.',
-    tech: ['C#', '.NET', 'HTML', 'CSS'],
+      'Sistema de gestão desenvolvido para a Nana Modas, loja de roupas da minha família. O próprio sistema serve as páginas web da loja, e sigo mantendo e evoluindo o projeto.',
+    problem:
+      'A loja precisava de uma ferramenta própria para organizar a operação do dia a dia, incluindo a etiquetagem dos produtos.', // TODO: revisar com suas palavras
     features: [
       'Páginas web servidas pelo próprio sistema (.NET / wwwroot)',
-      'Integração com impressora térmica ESC/POS de 58 mm via USB para imprimir etiquetas de produtos',
+      'Impressão de etiquetas de produtos em impressora térmica ESC/POS de 58 mm via USB',
+      // TODO: adicionar outras funcionalidades
     ],
-    status: 'em-andamento', // sistema em uso e manutenção contínua
-    featured: true,
-    image: '/images/projetos/programa-loja.jpg', // loja online servida pelo sistema
+    tech: ['C#', '.NET', 'HTML', 'CSS'],
+    status: 'Em uso na loja · em evolução',
+    year: '2026',
+    image: '/images/projetos/programa-loja.jpg',
+    imageAlt: 'Loja online da Nana Modas, servida pelo Programa-Loja',
+    domain: 'nanamodas.com.br',
+    gallery: [], // TODO: prints do painel do sistema
     liveUrl: 'https://www.nanamodas.com.br',
     liveLabel: 'Ver loja online',
-    year: '2026',
+    codeUrl: '', // opcional
+    featured: true,
   },
   {
     id: 'dr-gutto',
     title: 'Dr. Gutto',
-    category: 'sites',
     client: 'Cirurgião-dentista em Alfenas-MG',
-    summary: 'Site institucional da clínica, gestão de anúncios e textos para página de vendas.',
+    categories: ['sites', 'trafego'],
+    label: 'Site · Tráfego Pago & Anúncios',
+    summary: 'Site institucional da clínica e campanhas de anúncios para levar pacientes até o agendamento.',
     description:
-      'Desenvolvi o site institucional da clínica do Dr. Gutto Jordão Vilhena, cirurgião-dentista em Alfenas-MG. Também fiz a gestão dos anúncios (copy, criativos, publicação e acompanhamento das campanhas) e escrevi os textos para a página de vendas no Facebook.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Meta Ads', 'Copywriting'],
-    features: [
+      'Desenvolvi o site institucional da clínica do Dr. Gutto Jordão Vilhena e fiz a gestão dos anúncios: copy, criativos, publicação e acompanhamento das campanhas. Também escrevi os textos da página de vendas no Facebook.',
+    goal: 'Levar pacientes interessados em implantes dentários até o agendamento pelo WhatsApp.',
+    work: [
       'Site institucional com agendamento pelo WhatsApp',
-      'Gestão de anúncios: copy, criativos, publicação e acompanhamento',
+      'Copy dos anúncios',
+      'Criativos para as campanhas',
+      'Publicação e acompanhamento das campanhas',
       'Textos para página de vendas no Facebook',
     ],
-    results: [], // opcional — preencher só quando tiver métricas para divulgar
+    tech: ['HTML', 'CSS', 'JavaScript', 'Meta Ads', 'Copywriting'],
+    status: 'Concluído',
+    year: '2026',
     image: '/images/projetos/dr-gutto.jpg',
+    imageAlt: 'Página inicial do site do Dr. Gutto Jordão Vilhena',
+    domain: 'drguttovilhena.com.br',
+    gallery: [
+      { src: '/images/projetos/dr-gutto/criativo-1.jpg', alt: 'Criativo de anúncio sobre implantes', shape: 'square' },
+      { src: '/images/projetos/dr-gutto/criativo-2.jpg', alt: 'Criativo de anúncio com o Dr. Gutto', shape: 'square' },
+      { src: '/images/projetos/dr-gutto/criativo-3.jpg', alt: 'Criativo de anúncio para familiares', shape: 'square' },
+      { src: '/images/projetos/dr-gutto/criativo-4.jpg', alt: 'Criativo de anúncio sobre idade e implantes', shape: 'square' },
+      { src: '/images/projetos/dr-gutto/criativo-5.jpg', alt: 'Primeiro slide de carrossel para Instagram', shape: 'square' },
+    ],
     liveUrl: 'https://drguttovilhena.com.br',
     liveLabel: 'Ver site',
     instagramUrl: 'https://instagram.com/dr.guttovilhena',
-    year: '2026',
+    results: [], // opcional — preencher só quando tiver métricas para divulgar
   },
   {
     id: 'du-bebidas',
     title: 'Du Bebidas',
-    category: 'sites',
     client: 'Adega em Alfenas-MG',
-    summary: 'Site com pedidos online e painel administrativo completo para uma adega.',
-    description:
-      'Site da Du Bebidas, adega em Alfenas-MG: catálogo de produtos com pedidos online e, por trás, um painel para a gestão da loja.',
+    categories: ['sites'],
+    label: 'Site · Pedidos online',
+    summary: 'Site com catálogo, pedidos online e painel administrativo para a gestão da adega.',
+    goal: 'Receber pedidos pela internet e organizar a gestão da loja num só lugar.',
+    features: ['Landing page com catálogo de produtos', 'Pedidos online', 'Painel admin: produtos, estoque, PDV, caixa e fiado'],
     tech: ['Next.js', 'TypeScript'],
-    features: [
-      'Landing page com catálogo de produtos',
-      'Pedidos online',
-      'Painel admin: produtos, estoque, PDV, caixa e fiado',
-    ],
+    year: '2026',
     image: '/images/projetos/site-du-adega.jpg',
+    imageAlt: 'Página inicial do site da Du Bebidas',
+    domain: 'du-adega-production.up.railway.app',
     liveUrl: 'https://du-adega-production.up.railway.app',
     liveLabel: 'Ver site',
-    year: '2026',
   },
   {
     id: 'mac-climatizacao',
     title: 'Mac Climatização',
-    category: 'sites',
     client: 'Ar-condicionado em Alfenas-MG',
-    summary: 'Site institucional para empresa de climatização, focado em pedidos de orçamento.',
-    description:
-      'Site da Mac Climatização, que vende, instala e faz manutenção de ar-condicionado em Alfenas e região. Pensado para levar o visitante direto ao pedido de orçamento.',
-    tech: ['Next.js', 'TypeScript'],
+    categories: ['sites'],
+    label: 'Site institucional',
+    summary: 'Site institucional focado em levar o visitante direto ao pedido de orçamento.',
+    goal: 'Transformar visitas em pedidos de orçamento pelo WhatsApp.',
     features: ['Orçamento pelo WhatsApp', 'Páginas de serviços e produtos', 'Trabalhos realizados e avaliações'],
+    tech: ['Next.js', 'TypeScript'],
+    year: '2026',
     image: '/images/projetos/site-mac-climatizacao.jpg',
+    imageAlt: 'Página inicial do site da Mac Climatização',
+    domain: 'macclimatizacao.vercel.app',
     liveUrl: 'https://macclimatizacao.vercel.app',
     liveLabel: 'Ver site',
-    year: '2026',
   },
   {
     id: 'dra-jessica',
     title: 'Dra. Jessica Daniela',
-    category: 'sites',
     client: 'Dentista em Varginha-MG',
-    summary: 'Site institucional para consultório odontológico especializado em facetas e harmonização.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    categories: ['sites'],
+    label: 'Site institucional',
+    summary: 'Site para consultório odontológico especializado em facetas e harmonização.',
     features: ['Páginas de tratamentos', 'Casos e antes/depois', 'Agendamento pelo WhatsApp'],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    year: '2026',
     image: '/images/projetos/site-dra-jessica.jpg',
+    imageAlt: 'Página inicial do site da Dra. Jessica Daniela',
+    domain: 's-ite-clinica-jessica.vercel.app',
     liveUrl: 'https://s-ite-clinica-jessica.vercel.app',
     liveLabel: 'Ver site',
-    year: '2026',
   },
   {
     id: 'dra-bianca',
     title: 'Dra. Bianca Pietrosante',
-    category: 'sites',
     client: 'Endodontista em São Bernardo do Campo-SP',
+    categories: ['sites'],
+    label: 'Landing page',
     summary: 'Landing page para dentista especialista em tratamento de canal.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
     features: ['Tratamentos e avaliações', 'Localização do consultório', 'Agendamento pelo WhatsApp'],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    year: '2026',
     image: '/images/projetos/site-dra-bianca.jpg',
+    imageAlt: 'Página inicial do site da Dra. Bianca Pietrosante',
+    domain: 'site-dra-bianca.vercel.app',
     liveUrl: 'https://site-dra-bianca.vercel.app',
     liveLabel: 'Ver site',
-    year: '2026',
   },
   {
     id: 'andrea-malta',
     title: 'Andréa Malta',
-    category: 'sites',
     client: 'Nutricionista em Campinas-SP',
+    categories: ['sites'],
+    label: 'Site institucional',
     summary: 'Site para nutricionista com atendimento presencial e online.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
     features: ['Apresentação dos atendimentos', 'Agendamento de avaliação'],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    year: '2026',
     image: '/images/projetos/site-dra-andrea.jpg',
+    imageAlt: 'Página inicial do site da nutricionista Andréa Malta',
+    domain: 'dra-andrea-malta.vercel.app',
     liveUrl: 'https://dra-andrea-malta.vercel.app',
     liveLabel: 'Ver site',
-    year: '2026',
   },
 
   /* ------------------------------------------------------------------
@@ -174,38 +213,43 @@ export const projects: Project[] = [
    * ------------------------------------------------------------------
   {
     id: 'nome-do-site',
-    title: 'Nome do site',
-    category: 'sites',
-    client: 'Nome do cliente',
-    summary: 'Uma frase sobre o que é o site.',
-    description: 'Descrição completa do projeto.',
+    title: 'Nome do cliente',
+    client: 'Tipo de negócio em Cidade-UF',
+    categories: ['sites'],
+    label: 'Site institucional',
+    summary: 'Uma frase sobre o projeto.',
     goal: 'Qual problema o site resolve.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
     features: ['Funcionalidade 1', 'Funcionalidade 2'],
-    status: 'concluido',
-    image: '/images/projetos/nome-do-site.webp',
-    liveUrl: 'https://...',
-    codeUrl: 'https://github.com/dAwiaz-dot/...',
-    year: '2025',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    year: '2026',
+    image: '/images/projetos/nome-do-site.jpg',
+    imageAlt: 'Página inicial do site X',
+    domain: 'exemplo.com.br',
+    liveUrl: 'https://exemplo.com.br',
+    liveLabel: 'Ver site',
   },
   {
-    id: 'nome-do-programa',
-    title: 'Nome do sistema/programa',
-    category: 'programacao',
-    summary: 'O que o programa faz, em uma frase.',
-    description: 'Descrição completa.',
-    tech: ['C#', '.NET'],
+    id: 'nome-do-sistema',
+    title: 'Nome do sistema',
+    client: 'Para quem é',
+    categories: ['sistemas'],
+    label: 'Desenvolvimento de Software',
+    summary: 'O que o sistema faz, em uma frase.',
+    problem: 'Que problema ele resolve.',
     features: ['Funcionalidade 1'],
+    tech: ['C#', '.NET'],
+    status: 'Concluído',
+    year: '2026',
+    image: '/images/projetos/nome-do-sistema.jpg',
+    imageAlt: 'Tela do sistema X',
     codeUrl: 'https://github.com/dAwiaz-dot/...',
-    year: '2025',
   },
   */
 ]
 
-/** Projetos publicados, com os "featured" primeiro. */
-export const visibleProjects = projects
-  .filter((p) => !p.hidden)
-  .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+export const visibleProjects = projects.filter((p) => !p.hidden)
+export const featuredProject = visibleProjects.find((p) => p.featured)
+export const gridProjects = visibleProjects.filter((p) => !p.featured)
 
 /** Linha "Negócios com os quais já trabalhei" (somente texto). */
 export const clients = ['Nana Modas', 'Dr. Gutto', 'Du Bebidas', 'Mac Climatização', 'Dra. Jessica Daniela', 'Dra. Bianca Pietrosante', 'Andréa Malta']

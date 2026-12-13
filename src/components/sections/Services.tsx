@@ -1,39 +1,44 @@
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
-import Button from '../ui/Button'
+import Spotlight from '../ui/Spotlight'
 import Icon from '../ui/Icon'
 import { services } from '../../data/services'
 
 export default function Services() {
   return (
-    <section id="servicos" aria-labelledby="servicos-title" className="relative py-24 md:py-36">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-96 max-w-4xl rounded-full bg-accent/[0.04] blur-[120px]" />
-      <div className="container-page relative">
+    <section id="servicos" aria-labelledby="servicos-title" className="py-24 md:py-32">
+      <div className="container-page">
         <SectionHeading
           id="servicos-title"
           eyebrow="Serviços"
-          title="O que eu posso fazer pelo seu negócio."
-          description="Do site ao anúncio: cada peça pensada para trazer resultado, não só para ficar bonita."
+          title="O que eu faço"
+          description="Do site ao anúncio: o que um negócio precisa para estar bem na internet e receber clientes por ela."
         />
 
-        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/5 bg-white/5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 3) * 80} className="group bg-ink-950 p-7 transition-colors duration-500 hover:bg-ink-900 sm:p-9">
-              <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-colors duration-500 group-hover:border-accent/40 group-hover:text-accent">
-                <Icon name={s.icon} className="size-5" />
-              </span>
-              <h3 className="mt-6 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed">{s.description}</p>
+            <Reveal as="li" key={s.title} delay={i * 80}>
+              <Spotlight className="glass card-hover group flex h-full flex-col rounded-3xl p-7">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-colors duration-500 group-hover:border-accent/40 group-hover:text-accent">
+                    <Icon name={s.icon} />
+                  </span>
+                  <span className="font-mono text-xs text-zinc-600">0{i + 1}</span>
+                </div>
+                <h3 className="mt-8 text-xl font-semibold">{s.title}</h3>
+                <p className="mt-3 mb-6 text-sm leading-relaxed">{s.description}</p>
+                <ul className="mt-auto space-y-2 border-t border-white/5 pt-5 text-sm text-zinc-300">
+                  {s.items.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="size-1 rounded-full bg-accent/70" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Spotlight>
             </Reveal>
           ))}
-          <Reveal className="flex flex-col items-start justify-center gap-5 bg-ink-950 p-7 sm:p-9 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between">
-            <p className="font-display text-xl text-zinc-100">Tem um projeto em mente?</p>
-            <Button href="#contato">
-              Falar sobre um projeto
-              <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Button>
-          </Reveal>
-        </div>
+        </ul>
       </div>
     </section>
   )

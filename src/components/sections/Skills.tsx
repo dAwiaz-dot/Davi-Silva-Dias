@@ -1,50 +1,48 @@
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
-import { skillGroups } from '../../data/skills'
+import Spotlight from '../ui/Spotlight'
+import Icon from '../ui/Icon'
+import { skillGroups, skillNotes } from '../../data/skills'
 
 export default function Skills() {
   return (
-    <section id="habilidades" aria-labelledby="habilidades-title" className="py-24 md:py-36">
+    <section id="habilidades" aria-labelledby="habilidades-title" className="py-24 md:py-32">
       <div className="container-page">
-        <SectionHeading
-          id="habilidades-title"
-          eyebrow="Habilidades"
-          title="Código e estratégia, no mesmo lugar."
-          description="As ferramentas e áreas que uso para tirar um projeto do papel e fazer ele dar resultado."
-        />
+        <SectionHeading id="habilidades-title" eyebrow="Habilidades" title="Código e marketing, no mesmo lugar." />
 
         <div className="grid gap-5 md:grid-cols-2">
-          {skillGroups.map((group, gi) => (
-            <Reveal key={group.title} delay={gi * 100} className="glass card-hover rounded-3xl p-6 sm:p-8">
-              <p className="font-mono text-xs text-zinc-600">0{gi + 1}</p>
-              <h3 className="mt-3 text-xl font-semibold">{group.title}</h3>
-              <p className="mt-2 text-sm">{group.description}</p>
-
-              <ul className="mt-8 space-y-2.5">
-                {group.skills.map((s) => (
-                  <li key={s.name} className="rounded-xl border border-white/5 bg-ink-950/40 px-4 py-3">
-                    <div className="flex items-center justify-between gap-3 text-sm text-zinc-100">
-                      {s.name}
-                      {s.level !== undefined && <span className="font-mono text-xs text-zinc-500">{s.level}%</span>}
-                    </div>
-                    {s.level !== undefined && (
-                      <div
-                        className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/5"
-                        role="meter"
-                        aria-label={`Nível em ${s.name}`}
-                        aria-valuenow={s.level}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                      >
-                        <div className="h-full rounded-full bg-gradient-to-r from-zinc-400 to-accent" style={{ width: `${s.level}%` }} />
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
+          {skillGroups.map((g, gi) => (
+            <Reveal key={g.title} delay={gi * 100}>
+              <Spotlight className="glass h-full rounded-3xl p-7 sm:p-9">
+                <div className="flex items-center gap-4">
+                  <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-accent">
+                    <Icon name={g.icon} />
+                  </span>
+                  <h3 className="text-2xl font-semibold">{g.title}</h3>
+                </div>
+                <ul className="mt-8 flex flex-wrap gap-2.5">
+                  {g.skills.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-full border border-white/10 bg-ink-950/40 px-4 py-2 text-sm text-zinc-200 transition-colors duration-300 hover:border-accent/40 hover:text-zinc-50"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </Spotlight>
             </Reveal>
           ))}
         </div>
+
+        <Reveal as="ul" className="mt-6 flex flex-wrap gap-x-8 gap-y-2 px-1 text-sm text-zinc-500">
+          {skillNotes.map((n) => (
+            <li key={n} className="flex items-center gap-2.5">
+              <span className="size-1 rounded-full bg-zinc-600" aria-hidden="true" />
+              {n}
+            </li>
+          ))}
+        </Reveal>
       </div>
     </section>
   )
