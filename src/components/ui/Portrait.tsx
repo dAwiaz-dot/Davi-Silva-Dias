@@ -1,17 +1,27 @@
 import { profile } from '../../data/profile'
 
 /** Foto vertical do Davi. Sem foto definida, mostra um monograma elegante. */
-export default function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
+interface Props {
+  className?: string
+  priority?: boolean
+  /** Outra foto (padrão: profile.photo). */
+  src?: string
+  /** CSS object-position do recorte. */
+  focus?: string
+}
+
+export default function Portrait({ className = '', priority = false, src = profile.photo, focus = profile.photoFocus }: Props) {
   return (
     <div className={`relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-800 ${className}`}>
-      {profile.photo ? (
+      {src ? (
         <img
-          src={profile.photo}
+          src={src}
           alt={`Foto de ${profile.name}`}
           width={900}
           height={1125}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          style={{ objectPosition: focus }}
           className="size-full object-cover"
         />
       ) : (

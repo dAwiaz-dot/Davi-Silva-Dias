@@ -10,9 +10,13 @@ export const profile = {
   city: 'Alfenas, MG',
   country: 'Brasil',
 
-  /** Foto vertical (ex.: 900x1125). Coloque em /public/images/ e troque para '/images/davi.jpg'.
-   *  Vazio = monograma "DS" no lugar. */
-  photo: '', // TODO: preencher
+  /** Foto vertical da primeira tela. Vazio = monograma "DS" no lugar. */
+  photo: '/images/davi.jpg',
+  /** Foto da seção "Sobre" (pode ser horizontal). Vazio = usa a mesma de cima. */
+  photoAbout: '/images/davi-escritorio.jpg',
+  /** Ponto da foto que fica sempre visível no recorte (CSS object-position). */
+  photoFocus: 'center 22%',
+  photoAboutFocus: '24% center',
 
   /** Primeira tela */
   headline: 'Transformo ideias em sites, sistemas e soluções digitais.',

@@ -9,7 +9,7 @@ export default function About() {
     <section id="sobre" aria-labelledby="sobre-title" className="py-24 md:py-32">
       <div className="container-page grid items-start gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <Reveal className="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:mx-0">
-          <Portrait />
+          <Portrait src={profile.photoAbout || profile.photo} focus={profile.photoAboutFocus} />
           {!profile.photo && <DevHint className="mt-4">Foto: preencha `photo` em src/data/profile.ts</DevHint>}
         </Reveal>
 
