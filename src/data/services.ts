@@ -43,11 +43,6 @@ export const services: Service[] = [
     icon: 'pen',
   },
   {
-    title: 'Ebooks e Materiais Digitais',
-    description: 'Ebooks profissionais e materiais de venda com design premium.',
-    icon: 'book',
-  },
-  {
     title: 'Automação com IA',
     description: 'Atendimento e processos automatizados, por exemplo no WhatsApp.',
     icon: 'bot',

@@ -42,17 +42,10 @@ export const timeline: TimelineItem[] = [
   },
   {
     type: 'trabalho',
-    title: 'Produção de ebooks para clientes',
-    place: 'Protocolo Áureo · Tráfego que Vende',
-    period: '2026',
-    description: 'Ebooks produzidos com Gamma e IA para a Dra. Jessica Daniela e para o Método PERFORM.',
-  },
-  {
-    type: 'trabalho',
-    title: 'Gestão de anúncios (encerrado)',
+    title: 'Site e gestão de anúncios',
     place: 'Dr. Gutto Vilhena',
     period: '2026',
-    description: 'Copy, criativos, publicação e acompanhamento de campanhas, e textos para página de vendas.',
+    description: 'Site institucional da clínica, anúncios (copy, criativos, campanhas) e textos para página de vendas.',
   },
 
   {
@@ -65,7 +58,7 @@ export const timeline: TimelineItem[] = [
     type: 'trabalho',
     title: 'Sites para empresas (freelance)',
     period: '2026',
-    description: 'Cerca de 15 sites desenvolvidos para empresas.', // TODO: confirmar número
+    description: '15 sites desenvolvidos para clientes: clínicas, comércio local e prestadores de serviço.',
   },
   {
     type: 'formacao',

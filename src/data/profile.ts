@@ -16,12 +16,12 @@ export const profile = {
   photo: '', // TODO: preencher
 
   heroDescription:
-    'Crio sites, sistemas e materiais digitais para negócios reais — e cuido do marketing que leva tudo isso até o cliente: anúncios, tráfego pago e páginas de vendas.',
+    'Crio sites e sistemas para negócios reais — e cuido do marketing que leva tudo isso até o cliente: anúncios, tráfego pago e páginas de vendas.',
 
   about: [
     'Sou o Davi, estudante de Ciência da Computação. Atendo clientes reais, principalmente negócios locais e profissionais liberais — da área odontológica, do marketing digital e do varejo de moda.',
-    'Meu trabalho vai do código até o marketing: crio sistemas e sites — já fiz sites para empresas como freelancer —, cuido de anúncios e tráfego pago, e produzo materiais digitais como ebooks e páginas de vendas.',
-    'Gosto de resolver problemas práticos de negócio com tecnologia — controle de estoque, impressão de etiquetas, atendimento automatizado. E uso ferramentas de inteligência artificial no processo, como na criação de ebooks e em automações, para entregar com mais velocidade e qualidade.',
+    'Meu trabalho vai do código até o marketing: já desenvolvi 15 sites para clientes, crio sistemas sob medida e cuido de anúncios, tráfego pago e textos para páginas de vendas.',
+    'Gosto de resolver problemas práticos de negócio com tecnologia — controle de estoque, impressão de etiquetas, atendimento automatizado. E uso ferramentas de inteligência artificial no processo, como em automações, para entregar com mais velocidade e qualidade.',
   ],
 
   /** Áreas exibidas em destaque na seção "Sobre". */
@@ -30,7 +30,6 @@ export const profile = {
     'Sistemas para pequenos negócios',
     'Tráfego pago e anúncios',
     'Copy e páginas de vendas',
-    'Ebooks e materiais digitais',
     'Automação com IA',
   ],
 

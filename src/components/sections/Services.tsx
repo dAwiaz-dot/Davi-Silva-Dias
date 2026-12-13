@@ -26,7 +26,7 @@ export default function Services() {
               <p className="mt-3 text-sm leading-relaxed">{s.description}</p>
             </Reveal>
           ))}
-          <Reveal className="flex flex-col items-start justify-center gap-5 bg-ink-950 p-7 sm:col-span-2 sm:p-9">
+          <Reveal className="flex flex-col items-start justify-center gap-5 bg-ink-950 p-7 sm:p-9 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between">
             <p className="font-display text-xl text-zinc-100">Tem um projeto em mente?</p>
             <Button href="#contato">
               Falar sobre um projeto

@@ -72,7 +72,7 @@ export const projects: Project[] = [
     liveUrl: 'https://www.nanamodas.com.br',
     liveLabel: 'Ver loja online',
     codeUrl: 'https://github.com/dAwiaz-dot/Programa-Loja',
-    year: '2026'
+    year: '2026',
   },
   {
     id: 'nana-modas-marketing',
@@ -94,86 +94,106 @@ export const projects: Project[] = [
     inDevelopment: ['Agente de atendimento com IA no WhatsApp para contato com clientes e controle de estoque'],
     status: 'em-andamento',
     image: '/images/projetos/nana-marketing.jpg',
-    year: '2026'
+    year: '2026',
   },
   {
-    id: 'dr-gutto-trafego',
-    title: 'Dr. Gutto Vilhena — Tráfego pago e página de vendas',
-    category: 'marketing',
+    id: 'dr-gutto',
+    title: 'Dr. Gutto Vilhena — Site e tráfego pago',
+    category: 'sites',
     client: 'Dr. Gutto Jordão Vilhena, cirurgião-dentista',
-    summary: 'Gestão dos anúncios da clínica — copy, criativos, publicação e acompanhamento — e textos para página de vendas.',
+    summary: 'Site institucional da clínica, gestão de anúncios e textos para página de vendas.',
     description:
-      'Trabalho encerrado. Gestão de anúncios da clínica do Dr. Gutto Jordão Vilhena: criação da copy, criativos, publicação e acompanhamento das campanhas. Também escrevi os textos para a página de vendas no Facebook.',
-    tech: ['Tráfego Pago', 'Copywriting', 'Meta Ads'],
+      'Desenvolvi o site institucional da clínica do Dr. Gutto Jordão Vilhena, cirurgião-dentista em Alfenas-MG. Também fiz a gestão dos anúncios (copy, criativos, publicação e acompanhamento das campanhas) e escrevi os textos para a página de vendas no Facebook.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Meta Ads', 'Copywriting'],
     features: [
-      'Criação da copy dos anúncios',
-      'Criação dos criativos',
-      'Publicação e acompanhamento das campanhas',
+      'Site institucional com agendamento pelo WhatsApp',
+      'Gestão de anúncios: copy, criativos, publicação e acompanhamento',
       'Textos para página de vendas no Facebook',
     ],
     results: [], // opcional — preencher só quando tiver métricas para divulgar
     image: '/images/projetos/dr-gutto.jpg',
     liveUrl: 'https://drguttovilhena.com.br',
-    liveLabel: 'Site do cliente',
-    liveNote: 'Site do cliente — não foi desenvolvido por mim.', // TODO: confirmar (se o site for seu, apague esta linha)
+    liveLabel: 'Ver site',
+    codeUrl: 'https://github.com/dAwiaz-dot/dr-gutto-vilhena',
     instagramUrl: 'https://instagram.com/dr.guttovilhena',
-    status: 'concluido',
-    year: '2026'
+    year: '2026',
   },
   {
-    id: 'ebook-protocolo-aureo',
-    title: 'Ebook "Protocolo Áureo"',
-    category: 'conteudo',
-    client: 'Dra. Jessica Daniela',
-    summary: 'Ebook premium sobre facetas de resina composta para dentistas recém-formados, com identidade preta e dourada.',
-    description:
-      'Ebook premium para uma marca da área odontológica especializada em facetas de resina composta, voltado para dentistas recém-formados. Conteúdo técnico organizado em capítulos e identidade visual escura em preto e dourado.',
-    tech: ['Gamma', 'IA'],
-    features: [
-      'Conteúdo técnico organizado em capítulos',
-      'Identidade visual escura em preto e dourado',
-      'Público: dentistas recém-formados',
-    ],
-    image: '/images/projetos/protocolo-aureo.jpg', // TODO: trocar pela capa real
-    year: '2026'
-  },
-  {
-    id: 'ebook-trafego-que-vende',
-    title: 'Ebook "Tráfego que Vende"',
-    category: 'marketing',
-    client: 'Renney Gusmão — Método PERFORM',
-    summary: 'Ebook sobre tráfego pago: estrutura de funil, criativos, estratégia comercial e métricas de campanha.',
-    description:
-      'Ebook para o Método PERFORM, marca de assessoria em tráfego pago de Renney Gusmão. Cobre estrutura de funil, criativos, estratégia comercial e métricas de campanha.',
-    tech: ['Gamma', 'IA'],
-    features: ['Estrutura de funil', 'Criativos', 'Estratégia comercial', 'Métricas de campanha'],
-    image: '/images/projetos/trafego-que-vende.jpg', // TODO: trocar pela capa real
-    year: '2026'
-  },
-
-  {
-    id: 'ebook-resin-code',
-    title: 'Ebook "Resin Code" — vendas',
-    category: 'marketing',
-    client: 'Dra. Jessica Daniela',
-    summary: 'Venda online do ebook Resin Code, sobre facetas em resina, para dentistas.',
-    description:
-      'Cuido da venda do ebook Resin Code, da Dra. Jessica Daniela, dentista: um guia sobre facetas em resina composta voltado para outros dentistas.', // TODO: detalhar o que você faz (anúncios, página de vendas etc.)
-    tech: ['Tráfego Pago', 'Meta Ads'], // TODO: confirmar ferramentas
-    status: 'em-andamento',
-    image: '/images/projetos/resin-code.jpg',
-    year: '2026'
-  },
-  {
-    id: 'sites-freelance',
-    title: 'Sites para empresas (freelance)',
+    id: 'du-bebidas',
+    title: 'Du Bebidas',
     category: 'sites',
-    summary: 'Cerca de 15 sites desenvolvidos para empresas como freelancer.', // TODO: confirmar número
+    client: 'Adega em Alfenas-MG',
+    summary: 'Site com pedidos online e painel administrativo completo para uma adega.',
     description:
-      'Sites institucionais desenvolvidos como freelancer para empresas.', // TODO: adicionar prints e links dos principais
-    tech: ['HTML', 'CSS', 'JavaScript'], // TODO: confirmar tecnologias
-    image: '', // TODO: preencher (print de um dos sites)
-    year: '2026'
+      'Site da Du Bebidas, adega em Alfenas-MG: catálogo de produtos com pedidos online e, por trás, um painel para a gestão da loja.',
+    tech: ['Next.js', 'TypeScript'],
+    features: [
+      'Landing page com catálogo de produtos',
+      'Pedidos online',
+      'Painel admin: produtos, estoque, PDV, caixa e fiado',
+    ],
+    image: '/images/projetos/site-du-adega.jpg',
+    liveUrl: 'https://du-adega-production.up.railway.app',
+    liveLabel: 'Ver site',
+    year: '2026',
+  },
+  {
+    id: 'mac-climatizacao',
+    title: 'Mac Climatização',
+    category: 'sites',
+    client: 'Ar-condicionado em Alfenas-MG',
+    summary: 'Site institucional para empresa de climatização, focado em pedidos de orçamento.',
+    description:
+      'Site da Mac Climatização, que vende, instala e faz manutenção de ar-condicionado em Alfenas e região. Pensado para levar o visitante direto ao pedido de orçamento.',
+    tech: ['Next.js', 'TypeScript'],
+    features: ['Orçamento pelo WhatsApp', 'Páginas de serviços e produtos', 'Trabalhos realizados e avaliações'],
+    image: '/images/projetos/site-mac-climatizacao.jpg',
+    liveUrl: 'https://macclimatizacao.vercel.app',
+    liveLabel: 'Ver site',
+    codeUrl: 'https://github.com/dAwiaz-dot/macclimatizacao',
+    year: '2026',
+  },
+  {
+    id: 'dra-jessica',
+    title: 'Dra. Jessica Daniela',
+    category: 'sites',
+    client: 'Dentista em Varginha-MG',
+    summary: 'Site institucional para consultório odontológico especializado em facetas e harmonização.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    features: ['Páginas de tratamentos', 'Casos e antes/depois', 'Agendamento pelo WhatsApp'],
+    image: '/images/projetos/site-dra-jessica.jpg',
+    liveUrl: 'https://s-ite-clinica-jessica.vercel.app',
+    liveLabel: 'Ver site',
+    codeUrl: 'https://github.com/dAwiaz-dot/Site-Dra-Jessica',
+    year: '2026',
+  },
+  {
+    id: 'dra-bianca',
+    title: 'Dra. Bianca Pietrosante',
+    category: 'sites',
+    client: 'Endodontista em São Bernardo do Campo-SP',
+    summary: 'Landing page para dentista especialista em tratamento de canal.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    features: ['Tratamentos e avaliações', 'Localização do consultório', 'Agendamento pelo WhatsApp'],
+    image: '/images/projetos/site-dra-bianca.jpg',
+    liveUrl: 'https://site-dra-bianca.vercel.app',
+    liveLabel: 'Ver site',
+    codeUrl: 'https://github.com/dAwiaz-dot/Site-Dra-Bianca',
+    year: '2026',
+  },
+  {
+    id: 'andrea-malta',
+    title: 'Andréa Malta',
+    category: 'sites',
+    client: 'Nutricionista em Campinas-SP',
+    summary: 'Site para nutricionista com atendimento presencial e online.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    features: ['Apresentação dos atendimentos', 'Agendamento de avaliação'],
+    image: '/images/projetos/site-dra-andrea.jpg',
+    liveUrl: 'https://dra-andrea-malta.vercel.app',
+    liveLabel: 'Ver site',
+    codeUrl: 'https://github.com/dAwiaz-dot/Dra-andrea-malta',
+    year: '2026',
   },
 
   /* ------------------------------------------------------------------
@@ -216,4 +236,4 @@ export const visibleProjects = projects
   .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
 
 /** Linha "Negócios com os quais já trabalhei" (somente texto). */
-export const clients = ['Nana Modas', 'Dr. Gutto Vilhena', 'Dra. Jessica Daniela', 'Método PERFORM', 'Empresas atendidas como freelancer']
+export const clients = ['Nana Modas', 'Dr. Gutto Vilhena', 'Du Bebidas', 'Mac Climatização', 'Dra. Jessica Daniela', 'Dra. Bianca Pietrosante', 'Andréa Malta']
