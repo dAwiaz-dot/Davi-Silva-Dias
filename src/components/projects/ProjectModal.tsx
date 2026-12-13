@@ -49,7 +49,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             <h3 id="modal-title" className="mt-3 text-2xl font-semibold sm:text-3xl">
               {project.title}
             </h3>
-            {project.client && <p className="mt-2 text-sm text-zinc-300">Cliente: {project.client}</p>}
+            {project.client && <p className="mt-2 text-sm text-zinc-300">{project.client}</p>}
             {project.status === 'em-andamento' && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 px-3 py-1 font-mono text-xs text-amber-200/80">
                 <span className="size-1.5 rounded-full bg-amber-300" aria-hidden="true" />

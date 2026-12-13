@@ -34,7 +34,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
         </div>
 
         <h3 className="mt-4 text-xl font-semibold">{project.title}</h3>
-        {project.client && <p className="mt-1 text-xs text-zinc-500">Cliente: {project.client}</p>}
+        {project.client && <p className="mt-1 text-xs text-zinc-500">{project.client}</p>}
         <p className="mt-2 text-sm leading-relaxed">{project.summary}</p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias">

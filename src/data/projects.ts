@@ -55,9 +55,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'programa-loja',
-    title: 'Programa-Loja',
+    title: 'Nana Modas',
     category: 'programacao',
-    client: 'Nana Modas',
+    client: 'Programa-Loja · sistema da loja de roupas',
     summary: 'Sistema de gestão da Nana Modas, com impressão de etiquetas de produtos em impressora térmica.',
     description:
       'Sistema de gestão desenvolvido para a Nana Modas, loja de roupas da minha família. Ajuda na operação do dia a dia da loja e sigo mantendo e evoluindo o sistema.',
@@ -75,32 +75,10 @@ export const projects: Project[] = [
     year: '2026',
   },
   {
-    id: 'nana-modas-marketing',
-    title: 'Nana Modas — Presença digital e marketing',
-    category: 'marketing',
-    client: 'Nana Modas',
-    summary: 'Tráfego pago, marketing nas redes sociais da loja e automação de atendimento no WhatsApp.',
-    description:
-      'Cuido da presença digital da Nana Modas, loja de roupas: tráfego pago, marketing das redes sociais, materiais de divulgação, comunicação com clientes e divulgação de novidades.',
-    tech: ['Meta Ads', 'Canva', 'CapCut', 'Automação', 'IA'],
-    features: [
-      'Criação de materiais para divulgação',
-      'Comunicação com clientes',
-      'Divulgação de novidades',
-      'Gestão de tráfego pago',
-      'Marketing das redes sociais da loja',
-      'Automação de atendimento no WhatsApp',
-    ],
-    inDevelopment: ['Agente de atendimento com IA no WhatsApp para contato com clientes e controle de estoque'],
-    status: 'em-andamento',
-    image: '/images/projetos/nana-marketing.jpg',
-    year: '2026',
-  },
-  {
     id: 'dr-gutto',
-    title: 'Dr. Gutto Vilhena — Site e tráfego pago',
+    title: 'Dr. Gutto',
     category: 'sites',
-    client: 'Dr. Gutto Jordão Vilhena, cirurgião-dentista',
+    client: 'Cirurgião-dentista em Alfenas-MG',
     summary: 'Site institucional da clínica, gestão de anúncios e textos para página de vendas.',
     description:
       'Desenvolvi o site institucional da clínica do Dr. Gutto Jordão Vilhena, cirurgião-dentista em Alfenas-MG. Também fiz a gestão dos anúncios (copy, criativos, publicação e acompanhamento das campanhas) e escrevi os textos para a página de vendas no Facebook.',
@@ -236,4 +214,4 @@ export const visibleProjects = projects
   .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
 
 /** Linha "Negócios com os quais já trabalhei" (somente texto). */
-export const clients = ['Nana Modas', 'Dr. Gutto Vilhena', 'Du Bebidas', 'Mac Climatização', 'Dra. Jessica Daniela', 'Dra. Bianca Pietrosante', 'Andréa Malta']
+export const clients = ['Nana Modas', 'Dr. Gutto', 'Du Bebidas', 'Mac Climatização', 'Dra. Jessica Daniela', 'Dra. Bianca Pietrosante', 'Andréa Malta']
