@@ -71,7 +71,6 @@ export const projects: Project[] = [
     image: '/images/projetos/programa-loja.jpg', // loja online servida pelo sistema
     liveUrl: 'https://www.nanamodas.com.br',
     liveLabel: 'Ver loja online',
-    codeUrl: 'https://github.com/dAwiaz-dot/Programa-Loja',
     year: '2026',
   },
   {
@@ -92,7 +91,6 @@ export const projects: Project[] = [
     image: '/images/projetos/dr-gutto.jpg',
     liveUrl: 'https://drguttovilhena.com.br',
     liveLabel: 'Ver site',
-    codeUrl: 'https://github.com/dAwiaz-dot/dr-gutto-vilhena',
     instagramUrl: 'https://instagram.com/dr.guttovilhena',
     year: '2026',
   },
@@ -128,7 +126,6 @@ export const projects: Project[] = [
     image: '/images/projetos/site-mac-climatizacao.jpg',
     liveUrl: 'https://macclimatizacao.vercel.app',
     liveLabel: 'Ver site',
-    codeUrl: 'https://github.com/dAwiaz-dot/macclimatizacao',
     year: '2026',
   },
   {
@@ -142,7 +139,6 @@ export const projects: Project[] = [
     image: '/images/projetos/site-dra-jessica.jpg',
     liveUrl: 'https://s-ite-clinica-jessica.vercel.app',
     liveLabel: 'Ver site',
-    codeUrl: 'https://github.com/dAwiaz-dot/Site-Dra-Jessica',
     year: '2026',
   },
   {
@@ -156,7 +152,6 @@ export const projects: Project[] = [
     image: '/images/projetos/site-dra-bianca.jpg',
     liveUrl: 'https://site-dra-bianca.vercel.app',
     liveLabel: 'Ver site',
-    codeUrl: 'https://github.com/dAwiaz-dot/Site-Dra-Bianca',
     year: '2026',
   },
   {
@@ -170,7 +165,6 @@ export const projects: Project[] = [
     image: '/images/projetos/site-dra-andrea.jpg',
     liveUrl: 'https://dra-andrea-malta.vercel.app',
     liveLabel: 'Ver site',
-    codeUrl: 'https://github.com/dAwiaz-dot/Dra-andrea-malta',
     year: '2026',
   },
 
