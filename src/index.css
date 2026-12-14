@@ -166,3 +166,28 @@ dialog[open]::backdrop { animation: backdrop-in 0.35s ease; }
 /* Esconde a barra de rolagem dos filtros no celular */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Trajetória (timeline) ---------- */
+.tl-list { --progress: 0; --tl-x: 1.25rem; }
+@media (min-width: 768px) { .tl-list { --tl-x: calc(5.5rem + 1.5rem + 1.25rem); } }
+.tl-list::before,
+.tl-list::after {
+  content: ''; position: absolute; top: 1.5rem; bottom: 1.5rem; left: var(--tl-x);
+  width: 1px; transform-origin: top;
+}
+.tl-list::before { background: rgb(255 255 255 / 0.08); }
+.tl-list::after {
+  background: linear-gradient(to bottom, transparent, var(--color-accent) 12%, color-mix(in oklab, var(--color-accent) 40%, transparent));
+  transform: scaleY(var(--progress)); opacity: .55;
+}
+.tl-node { transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s; transform: scale(.6); opacity: 0; }
+.tl-item.is-visible .tl-node { transform: scale(1); opacity: 1; transition-delay: calc(var(--delay, 0ms) + 120ms); }
+.tl-card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .tl-item:hover .tl-card { transform: translateX(4px); border-color: color-mix(in oklab, var(--color-accent) 30%, transparent); box-shadow: 0 0 40px -18px var(--color-accent); }
+  .tl-item:hover .tl-node { border-color: color-mix(in oklab, var(--color-accent) 50%, transparent); box-shadow: 0 0 0 6px var(--color-ink-950), 0 0 18px -4px var(--color-accent); transform: scale(1.06) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-node, .tl-item.is-visible .tl-node { transform: none; opacity: 1; transition: none; }
+  .tl-card { transition: none; }
+}

@@ -1,93 +1,106 @@
 /**
  * TRAJETÓRIA
  * Ordem: o primeiro da lista aparece no topo (coloque o mais recente primeiro).
- * `hidden: true` esconde o item. `period` vazio = data não aparece.
+ * `hidden: true` esconde o item. `year` vazio = data não aparece.
+ * `projectId` liga o item ao case da seção Projetos (botão "Ver projeto" + detalhes expansíveis
+ * puxados de src/data/projects.ts, sem repetir informação aqui).
  */
-export type TimelineType = 'formacao' | 'projeto' | 'curso' | 'experiencia' | 'trabalho' | 'certificado'
+export type TimelineCategory = 'formacao' | 'projeto' | 'curso' | 'experiencia' | 'marketing' | 'conquista' | 'certificado'
 
-export const timelineLabels: Record<TimelineType, string> = {
+export const timelineLabels: Record<TimelineCategory, string> = {
   formacao: 'Formação',
-  projeto: 'Projeto',
+  projeto: 'Projeto de desenvolvimento',
   curso: 'Curso',
   experiencia: 'Experiência',
-  trabalho: 'Trabalho realizado',
+  marketing: 'Marketing',
+  conquista: 'Conquista',
   certificado: 'Certificado',
 }
 
 export interface TimelineItem {
-  type: TimelineType
+  year: string
+  category: TimelineCategory
   title: string
   place?: string
-  period?: string
   description?: string
+  /** Mostra o item com mais destaque. */
+  featured?: boolean
+  /** id do projeto em projects.ts: ativa "Ver projeto" e os detalhes expansíveis. */
+  projectId?: string
+  /** Link externo opcional (certificado, site etc.). */
   url?: string
   hidden?: boolean
 }
 
 export const timeline: TimelineItem[] = [
   {
-    type: 'projeto',
-    title: 'Desenvolvimento e manutenção do Programa-Loja',
+    year: '2026',
+    category: 'projeto',
+    title: 'Programa-Loja',
     place: 'Nana Modas',
-    period: '2026',
-    description: 'Sistema de gestão da loja em C# / .NET, com impressão de etiquetas em impressora térmica.',
+    description: 'Desenvolvimento e manutenção do sistema de gestão da loja em C# / .NET, com impressão de etiquetas em impressora térmica.',
+    featured: true,
+    projectId: 'programa-loja',
   },
   {
-    type: 'trabalho',
-    title: 'Presença digital e marketing',
-    place: 'Nana Modas',
-    period: '2026',
-    description: 'Materiais de divulgação, comunicação com clientes e estratégias de anúncios e tráfego pago.',
-  },
-  {
-    type: 'trabalho',
-    title: 'Site e gestão de anúncios',
-    place: 'Dr. Gutto Vilhena',
-    period: '2026',
-    description: 'Site institucional da clínica, anúncios (copy, criativos, campanhas) e textos para página de vendas.',
-  },
-
-  {
-    type: 'trabalho',
+    year: 'Atual',
+    category: 'marketing',
     title: 'Gestão de tráfego pago para clientes',
-    period: 'Atual',
     description: 'Copy, criativos, publicação e acompanhamento de campanhas para outros negócios.',
   },
   {
-    type: 'trabalho',
+    year: '2026',
+    category: 'marketing',
+    title: 'Presença digital e marketing',
+    place: 'Nana Modas',
+    description: 'Materiais de divulgação, comunicação com clientes e estratégias de anúncios e tráfego pago.',
+  },
+  {
+    year: '2026',
+    category: 'experiencia',
+    title: 'Site e gestão de anúncios',
+    place: 'Dr. Gutto Vilhena',
+    description: 'Site institucional da clínica, anúncios (copy, criativos, campanhas) e textos para página de vendas.',
+    projectId: 'dr-gutto',
+  },
+  {
+    year: '2026',
+    category: 'experiencia',
     title: 'Sites para empresas (freelance)',
-    period: '2026',
     description: '15 sites desenvolvidos para clientes: clínicas, comércio local e prestadores de serviço.',
   },
   {
-    type: 'formacao',
+    year: '2026',
+    category: 'formacao',
     title: 'Ciência da Computação',
     place: 'Unifenas',
-    period: '2026 · em andamento, 3º semestre',
+    description: 'Em andamento, 3º semestre.',
   },
   {
-    type: 'formacao',
+    year: '2026',
+    category: 'formacao',
     title: 'Engenharia de Software',
     place: 'Cruzeiro do Sul',
-    period: '2026',
     description: 'Cursado até o 2º semestre.',
   },
   {
-    type: 'curso',
+    year: '2026',
+    category: 'curso',
     title: 'Curso de C#',
     place: 'Itero',
-    period: '2026',
     description: 'Concluído.',
   },
   {
-    type: 'curso',
+    year: '2026',
+    category: 'curso',
     title: 'Cybersecurity',
     place: 'BluePex',
-    period: '2026',
   },
 
-  // MODELO de certificado — remova `hidden: true` depois de preencher
-  { type: 'certificado', title: 'TODO: nome do certificado', place: 'TODO: emissor', period: 'TODO', url: 'TODO', hidden: true },
+  // MODELOS — preencha e remova `hidden: true` para aparecer no site
+  { year: 'TODO', category: 'certificado', title: 'TODO: nome do certificado', place: 'TODO: emissor', url: 'TODO', hidden: true },
+  { year: 'TODO', category: 'curso', title: 'TODO: nome do curso', place: 'TODO: instituição', description: 'TODO', hidden: true },
+  { year: 'TODO', category: 'conquista', title: 'TODO: conquista', description: 'TODO', hidden: true },
 ]
 
 export const visibleTimeline = timeline.filter((t) => !t.hidden)
