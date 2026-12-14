@@ -63,7 +63,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'programa-loja',
-    title: 'Programa-Loja',
+    title: 'Nana Modas',
     client: 'Nana Modas · loja de roupas',
     categories: ['sistemas'],
     label: 'Desenvolvimento de Software',

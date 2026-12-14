@@ -87,7 +87,7 @@ export default function Projects() {
           <Reveal as="h3" className="text-2xl font-semibold sm:text-3xl">
             Sites e campanhas
           </Reveal>
-          {filters.length > 2 && (
+          {false && filters.length > 2 && (
             <Reveal className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
               <div className="flex w-max gap-2" role="group" aria-label="Filtrar projetos por categoria">
                 {filters.map((f) => {
