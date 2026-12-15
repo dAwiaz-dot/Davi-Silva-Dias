@@ -24,11 +24,11 @@ export default function ProjectCard({ project, onOpen }: Props) {
       <div className="flex flex-1 flex-col px-3 pt-6 pb-3 sm:px-4">
         <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
           <span className="text-accent/90">{project.label}</span>
-          {project.year && <span className="text-zinc-600">{project.year}</span>}
+          {project.year && <span className="text-zinc-500">{project.year}</span>}
         </div>
 
         <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
-        <p className="mt-1 text-sm text-zinc-500">{project.client}</p>
+        <p className="mt-1 text-sm text-zinc-400">{project.client}</p>
         <p className="mt-4 text-[15px] leading-relaxed">{project.summary}</p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias e áreas">

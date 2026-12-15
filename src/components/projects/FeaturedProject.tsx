@@ -26,7 +26,7 @@ export default function FeaturedProject({ project, onOpen }: Props) {
               Projeto em destaque
             </p>
             <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">{project.title}</h3>
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-400">
               {project.label} · {project.client}
             </p>
             <p className="mt-5 leading-relaxed">{project.description ?? project.summary}</p>
@@ -34,7 +34,7 @@ export default function FeaturedProject({ project, onOpen }: Props) {
             <dl className="mt-7 grid gap-4 text-sm sm:grid-cols-2">
               {project.status && (
                 <div className="rounded-2xl border border-white/5 bg-ink-950/40 p-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">Status</dt>
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">Status</dt>
                   <dd className="mt-1.5 flex items-center gap-2 text-zinc-100">
                     <span className="animate-pulse-dot size-1.5 rounded-full bg-accent" aria-hidden="true" />
                     {project.status}
@@ -42,7 +42,7 @@ export default function FeaturedProject({ project, onOpen }: Props) {
                 </div>
               )}
               <div className="rounded-2xl border border-white/5 bg-ink-950/40 p-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">Tecnologias</dt>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">Tecnologias</dt>
                 <dd className="mt-1.5 text-zinc-100">{project.tech.join(' · ')}</dd>
               </div>
             </dl>

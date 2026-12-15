@@ -15,7 +15,7 @@ export default function Contact() {
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-accent/[0.1] blur-[120px]" />
 
           <div className="relative mx-auto max-w-2xl text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Contato</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Contato</p>
             <h2 id="contato-title" className="mt-5 text-4xl font-semibold leading-[1.05] sm:text-6xl">
               Vamos trabalhar juntos?
             </h2>
@@ -53,7 +53,7 @@ export default function Contact() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm text-zinc-100">{s.label}</span>
-                    <span className="block truncate text-xs text-zinc-500">{s.display}</span>
+                    <span className="block truncate text-xs text-zinc-400">{s.display}</span>
                   </span>
                 </a>
               </li>

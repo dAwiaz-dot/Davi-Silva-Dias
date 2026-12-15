@@ -117,12 +117,12 @@ export default function Navbar() {
                 className="flex items-center justify-between py-5 font-display text-2xl text-zinc-100"
               >
                 {l.label}
-                <span className="font-mono text-xs text-zinc-600">0{i + 1}</span>
+                <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-auto text-sm text-zinc-500">{profile.role}</p>
+        <p className="mt-auto text-sm text-zinc-400">{profile.role}</p>
       </div>
     </header>
   )

@@ -1,27 +1,49 @@
-import type { IconName } from '../components/ui/Icon'
+import type { BrandIconName } from './brandIcons'
 
 /**
- * HABILIDADES
- * Só nomes — sem porcentagens nem níveis.
+ * HABILIDADES / TECNOLOGIAS
+ * Só o que é usado de verdade — sem porcentagens nem níveis.
+ * `icon`: ícone oficial (src/data/brandIcons.ts). Sem ícone = aparece só o nome.
  */
+export interface Skill {
+  name: string
+  icon?: BrandIconName
+}
+
 export interface SkillGroup {
   title: string
-  icon: IconName
-  skills: string[]
+  skills: Skill[]
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Desenvolvimento',
-    icon: 'code',
-    skills: ['HTML', 'CSS', 'JavaScript', 'C#', 'C++', 'SQL', 'Git', 'Front-end', 'Desenvolvimento Web'],
+    title: 'Front-end',
+    skills: [{ name: 'HTML', icon: 'html' }, { name: 'CSS', icon: 'css' }, { name: 'JavaScript', icon: 'javascript' }],
   },
   {
-    title: 'Marketing',
-    icon: 'megaphone',
-    skills: ['Marketing Digital', 'Tráfego Pago', 'Meta Ads', 'Google Ads', 'Criativos', 'Presença Digital', 'Canva', 'CapCut'],
+    title: 'Back-end',
+    skills: [{ name: 'C# / .NET', icon: 'dotnet' }, { name: 'C++', icon: 'cplusplus' }],
+  },
+  {
+    title: 'Banco de dados',
+    skills: [{ name: 'SQL', icon: 'sqlite' }],
+  },
+  {
+    title: 'Ferramentas',
+    skills: [{ name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' }, { name: 'Claude', icon: 'claude' }, { name: 'ChatGPT' }],
+  },
+  {
+    title: 'Marketing digital',
+    skills: [
+      { name: 'Meta Ads', icon: 'meta' },
+      { name: 'Google Ads', icon: 'googleads' },
+      { name: 'Tráfego pago' },
+      { name: 'Criativos' },
+      { name: 'Canva' },
+      { name: 'CapCut' },
+    ],
   },
 ]
 
 /** Linha complementar abaixo das habilidades. */
-export const skillNotes = ['IA no dia a dia de trabalho: Claude e ChatGPT', 'Inglês para leitura e escrita']
+export const skillNotes = ['Inglês para leitura e escrita']

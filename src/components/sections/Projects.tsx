@@ -23,10 +23,11 @@ const fromHash = () =>
 
 /** Cada case tem um endereço próprio (#case/id): dá para compartilhar e o "voltar" do celular fecha o case. */
 function useCaseRoute() {
-  const [selected, setSelected] = useState<Project | null>(fromHash)
+  const [selected, setSelected] = useState<Project | null>(null)
   const pushed = useRef(false)
 
   useEffect(() => {
+    setSelected(fromHash()) // link direto #case/id (depois da hidratação, sem divergir do HTML pré-renderizado)
     const onPop = () => setSelected(fromHash())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -75,7 +76,7 @@ export default function Projects() {
           eyebrow="Projetos"
           title={
             <>
-              Trabalhos reais, <span className="text-zinc-500">para negócios reais.</span>
+              Trabalhos reais, <span className="text-zinc-400">para negócios reais.</span>
             </>
           }
           description="Sistemas, sites e campanhas que desenvolvi para clientes. Abra um projeto para ver o case completo."
@@ -105,7 +106,7 @@ export default function Projects() {
                       }`}
                     >
                       {f.label}
-                      <span className={`font-mono text-[11px] ${active ? 'text-zinc-500' : 'text-zinc-600'}`}>{f.count}</span>
+                      <span className={`font-mono text-[11px] ${active ? 'text-zinc-400' : 'text-zinc-500'}`}>{f.count}</span>
                     </button>
                   )
                 })}
@@ -123,7 +124,7 @@ export default function Projects() {
         </ul>
 
         <Reveal className="mt-16 rounded-3xl border border-white/5 p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Negócios com os quais já trabalhei</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Negócios com os quais já trabalhei</p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-display text-lg text-zinc-300 sm:text-xl">
             {clients.map((c) => (
               <li key={c}>{c}</li>

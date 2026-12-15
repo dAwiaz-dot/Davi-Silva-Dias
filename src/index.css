@@ -191,3 +191,11 @@ dialog[open]::backdrop { animation: backdrop-in 0.35s ease; }
   .tl-node, .tl-item.is-visible .tl-node { transform: none; opacity: 1; transition: none; }
   .tl-card { transition: none; }
 }
+
+/* ---------- Tecnologias ---------- */
+.skill-chip { transition: border-color .25s ease, background-color .25s ease; }
+.skill-icon { color: rgb(212 212 216); transition: color .25s ease; }
+@media (hover: hover) {
+  .skill-chip:hover { border-color: rgb(255 255 255 / 0.18); background-color: rgb(255 255 255 / 0.03); }
+  .skill-chip:hover .skill-icon { color: var(--brand, currentColor); }
+}

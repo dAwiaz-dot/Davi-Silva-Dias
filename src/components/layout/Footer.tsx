@@ -11,7 +11,7 @@ export default function Footer() {
         </div>
         <SocialIcons keys={['instagram', 'linkedin', 'github', 'email']} />
       </div>
-      <div className="container-page mt-10 flex flex-col gap-2 text-xs text-zinc-600 sm:flex-row sm:justify-between">
+      <div className="container-page mt-10 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.
         </p>

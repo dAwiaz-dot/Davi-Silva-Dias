@@ -33,6 +33,13 @@ export const profile = {
     'Trabalho do código ao marketing. Uso ferramentas de inteligência artificial no processo para entregar com mais agilidade, sem abrir mão do cuidado com cada detalhe.',
   ],
 
+  /** Números da seção Sobre — só dados reais. `value` vazio esconde o item. */
+  stats: [
+    { value: '15', label: 'sites entregues para clientes' },
+    { value: '1', label: 'sistema próprio em uso numa loja' },
+    // { value: 'TODO', label: 'campanhas de tráfego gerenciadas' },
+  ],
+
   facts: [
     { label: 'Formação', value: 'Ciência da Computação · Unifenas' },
     { label: 'Base', value: 'Alfenas, MG' },

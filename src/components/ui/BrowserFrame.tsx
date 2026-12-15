@@ -18,7 +18,7 @@ export default function BrowserFrame({ src, alt, domain, className = '', priorit
           <span className="size-2.5 rounded-full bg-white/15" />
         </div>
         {domain && (
-          <span className="min-w-0 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center font-mono text-[11px] text-zinc-500">
+          <span className="min-w-0 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center font-mono text-[11px] text-zinc-400">
             {domain}
           </span>
         )}

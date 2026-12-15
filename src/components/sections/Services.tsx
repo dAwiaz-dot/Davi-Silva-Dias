@@ -23,7 +23,7 @@ export default function Services() {
                   <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-colors duration-500 group-hover:border-accent/40 group-hover:text-accent">
                     <Icon name={s.icon} />
                   </span>
-                  <span className="font-mono text-xs text-zinc-600">0{i + 1}</span>
+                  <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
                 </div>
                 <h3 className="mt-8 text-xl font-semibold">{s.title}</h3>
                 <p className="mt-3 mb-6 text-sm leading-relaxed">{s.description}</p>

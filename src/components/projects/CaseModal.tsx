@@ -11,7 +11,7 @@ interface Props {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-white/5 py-8">
-      <h3 className="mb-4 font-mono text-xs font-normal uppercase tracking-[0.2em] text-zinc-500">{title}</h3>
+      <h3 className="mb-4 font-mono text-xs font-normal uppercase tracking-[0.2em] text-zinc-400">{title}</h3>
       {children}
     </section>
   )
@@ -66,7 +66,7 @@ export default function CaseModal({ project, onClose }: Props) {
       {p && (
         <article>
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/5 bg-ink-950/80 px-5 py-3 backdrop-blur-xl sm:bg-ink-900/80 sm:px-8">
-            <span className="min-w-0 truncate pr-4 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">Case · {p.label}</span>
+            <span className="min-w-0 truncate pr-4 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">Case · {p.label}</span>
             <button
               type="button"
               onClick={onClose}
@@ -81,7 +81,7 @@ export default function CaseModal({ project, onClose }: Props) {
             <h2 id="case-title" className="text-3xl font-semibold sm:text-5xl">
               {p.title}
             </h2>
-            <p className="mt-3 text-zinc-500">{p.client}</p>
+            <p className="mt-3 text-zinc-400">{p.client}</p>
 
             <div className="mt-8">
               <BrowserFrame src={p.image} alt={p.imageAlt} domain={p.domain} priority />
@@ -90,7 +90,7 @@ export default function CaseModal({ project, onClose }: Props) {
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/5 bg-white/5 lg:grid-cols-4">
               {meta.map((m) => (
                 <div key={m.label} className="bg-ink-950 p-4 sm:bg-ink-900">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{m.label}</dt>
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">{m.label}</dt>
                   <dd className="mt-1.5 text-sm text-zinc-100">{m.value}</dd>
                 </div>
               ))}

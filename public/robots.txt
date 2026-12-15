@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://davi-silva.vercel.app/sitemap.xml
