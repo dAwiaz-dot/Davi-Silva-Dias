@@ -81,7 +81,7 @@ export const projects: Project[] = [
     status: 'Em uso na loja · em evolução',
     year: '2026',
     image: '/images/projetos/programa-loja.jpg',
-    imageAlt: 'Loja online da Nana Modas, servida pelo Programa-Loja',
+    imageAlt: 'Loja online da Nana Modas, servida pelo sistema da loja',
     domain: 'nanamodas.com.br',
     gallery: [], // TODO: prints do painel do sistema
     liveUrl: 'https://www.nanamodas.com.br',

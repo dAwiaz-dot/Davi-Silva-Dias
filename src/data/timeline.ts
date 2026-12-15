@@ -41,7 +41,7 @@ export const areas: Area[] = [
   {
     icon: 'system',
     title: 'Sistemas & Soluções',
-    description: 'O Programa-Loja: sistema de gestão em uso numa loja de verdade, com impressão de etiquetas em impressora térmica.',
+    description: 'Sistema de gestão da Nana Modas, em uso numa loja de verdade, com impressão de etiquetas em impressora térmica.',
     tags: ['C#', '.NET', 'SQL'],
   },
   {
@@ -66,8 +66,8 @@ export const areas: Area[] = [
 
 export const experiences: Experience[] = [
   {
-    title: 'Programa-Loja',
-    place: 'Nana Modas',
+    title: 'Nana Modas',
+    place: 'Sistema da loja',
     description: 'Desenvolvimento e manutenção do sistema de gestão da loja.',
     tags: ['C#', '.NET'],
     period: '2026',
