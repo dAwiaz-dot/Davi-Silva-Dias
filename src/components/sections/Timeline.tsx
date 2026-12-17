@@ -115,7 +115,7 @@ export default function Timeline() {
             description="Projetos para clientes, sistemas em uso e estudo andando juntos. O que aprendo vira projeto, e cada projeto puxa o próximo aprendizado."
           />
           <Reveal className="mb-10 lg:mb-12">
-            <p className="inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400 sm:gap-3 sm:px-4 sm:text-[11px] sm:tracking-[0.16em]">
               <span className="relative flex size-2" aria-hidden="true">
                 <span className="animate-pulse-dot absolute inset-0 rounded-full bg-accent" />
               </span>

@@ -100,10 +100,10 @@ export default function Hero() {
         <div className="animate-fade-up relative mx-auto w-full max-w-[22rem] lg:max-w-none" style={d(300)}>
           <div aria-hidden="true" className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-b from-accent/15 via-transparent to-transparent blur-2xl" />
           <Portrait priority className="relative" />
-          <span className="animate-float glass absolute left-5 top-5 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100 sm:inline-flex">
+          <span className="animate-float glass absolute left-5 top-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100">
             <Icon name="code" className="size-4 text-accent" /> Sites & sistemas
           </span>
-          <span className="animate-float-late glass absolute bottom-5 right-5 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100 sm:inline-flex">
+          <span className="animate-float-late glass absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100">
             <Icon name="chart" className="size-4 text-accent" /> Tráfego pago
           </span>
           <span className="glass absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-200">

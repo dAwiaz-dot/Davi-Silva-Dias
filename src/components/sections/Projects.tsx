@@ -115,7 +115,7 @@ export default function Projects() {
           )}
         </div>
 
-        <ul className="grid gap-5 md:grid-cols-2 lg:gap-6" aria-live="polite">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6" aria-live="polite">
           {list.map((p, i) => (
             <Reveal as="li" key={p.id} delay={(i % 2) * 90}>
               <ProjectCard project={p} onOpen={open} />
