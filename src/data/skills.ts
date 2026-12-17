@@ -26,13 +26,13 @@ export const currentSkills: SkillGroup[] = [
       { name: 'JavaScript', icon: 'javascript' },
       { name: 'HTML', icon: 'html' },
       { name: 'CSS', icon: 'css' },
-      { name: 'SQL', icon: 'sqlite' },
-      { name: 'C++', icon: 'cplusplus' },
+      { name: 'SQL', icon: 'sqlite', note: 'noções' },
+      { name: 'C++', icon: 'cplusplus', note: 'noções' },
     ],
   },
   {
     title: 'Ferramentas',
-    skills: [{ name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' }, { name: 'Claude', icon: 'claude' }, { name: 'ChatGPT' }],
+    skills: [{ name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' }, { name: 'Visual Studio' }, { name: 'Claude', icon: 'claude' }, { name: 'ChatGPT' }],
   },
 ]
 
@@ -45,4 +45,4 @@ export const learning: { name: string; detail: string }[] = [
 ]
 
 /** Outras áreas em que também atuo (linha discreta no fim da seção). */
-export const otherSkills = ['Meta Ads', 'Google Ads', 'Canva', 'CapCut', 'Inglês para leitura e escrita']
+export const otherSkills = ['Meta Ads', 'Google Ads', 'Canva', 'CapCut', 'Excel', 'Gamma', 'Inglês básico (leitura e escrita técnica)']

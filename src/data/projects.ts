@@ -73,14 +73,14 @@ export const projects: Project[] = [
     summary: 'Sistema de gestão desenvolvido para a operação do dia a dia de uma loja de roupas.',
     description:
       'Sistema de gestão desenvolvido para a Nana Modas, loja de roupas da minha família. O próprio sistema serve as páginas web da loja, e sigo mantendo e evoluindo o projeto.',
-    problem:
-      'A loja precisava de uma ferramenta própria para organizar a operação do dia a dia, incluindo a etiquetagem dos produtos.', // TODO: revisar com suas palavras
+    problem: 'A loja precisava modernizar a gestão e o atendimento aos clientes.',
     features: [
       'Páginas web servidas pelo próprio sistema (.NET / wwwroot)',
       'Impressão de etiquetas de produtos em impressora térmica ESC/POS de 58 mm via USB',
+      'Atendimento automatizado aos clientes pelo WhatsApp',
       // TODO: adicionar outras funcionalidades
     ],
-    tech: ['C#', '.NET', 'HTML', 'CSS'],
+    tech: ['C#', '.NET', 'HTML', 'CSS', 'JavaScript', 'Git/GitHub', 'ESC/POS'],
     status: 'Em uso na loja · em evolução',
     year: '2026',
     image: '/images/projetos/programa-loja.jpg',

@@ -45,9 +45,9 @@ export const timeline: TimelineItem[] = [
   },
   {
     group: 'projeto',
-    title: 'Automação de mensagens no WhatsApp',
+    title: 'Atendimento automatizado no WhatsApp',
     place: 'Nana Modas',
-    description: 'Automação de mensagens para a loja.',
+    description: 'Atendimento automatizado aos clientes da loja pelo WhatsApp.',
   },
 
   // Experiências
@@ -56,7 +56,7 @@ export const timeline: TimelineItem[] = [
     title: 'Sites para clientes',
     place: 'Freelance',
     year: '2026',
-    description: '15 sites para clínicas, comércio local e prestadores de serviço.',
+    description: 'Pelo menos 15 clientes e projetos atendidos, entre sites e tráfego pago.',
   },
   {
     group: 'experiencia',
@@ -75,8 +75,8 @@ export const timeline: TimelineItem[] = [
   },
 
   // Cursos e certificações
-  { group: 'curso', title: 'Curso de C#', place: 'Itero', year: '2026', status: 'Concluído' },
-  { group: 'curso', title: 'Cybersecurity', place: 'BluePex', year: '2026' },
+  { group: 'curso', title: 'Curso de C#', place: 'Itera360', year: '2026', status: 'Concluído' },
+  { group: 'curso', title: 'BluePex Cybersecurity Framework Professional', place: 'BluePex Cybersecurity', year: '2026', description: '9 h: firewall/UTM, antivírus/EDR, backup, gestão de credenciais, atualizações e inventário de TI.' },
 
   // MODELO — preencha e remova `hidden: true`
   { group: 'curso', title: 'TODO: nome do certificado', place: 'TODO: emissor', year: 'TODO', url: 'TODO', hidden: true },

@@ -28,7 +28,7 @@ export const profile = {
    *   resume: '/curriculo.pdf'
    * Enquanto estiver vazio, os botões "Baixar currículo" / "Ver currículo" ficam escondidos.
    */
-  resume: '',
+  resume: '/curriculo.pdf',
 
   /** Primeira tela */
   description: 'Construo projetos e soluções digitais enquanto desenvolvo minhas habilidades em programação e desenvolvimento de software.',

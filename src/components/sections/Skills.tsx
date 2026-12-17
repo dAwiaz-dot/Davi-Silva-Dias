@@ -9,7 +9,7 @@ function SkillChip({ skill }: { skill: Skill }) {
   return (
     <li
       className={`skill-chip flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm text-zinc-200 ${
-        skill.note ? 'border-accent/30 bg-accent/[0.05]' : 'border-white/[0.08] bg-ink-950/50'
+        skill.note === 'mais avançado' ? 'border-accent/30 bg-accent/[0.05]' : 'border-white/[0.08] bg-ink-950/50'
       }`}
       style={icon ? ({ '--brand': icon.color } as React.CSSProperties) : undefined}
     >
@@ -23,7 +23,7 @@ function SkillChip({ skill }: { skill: Skill }) {
         </span>
       )}
       {skill.name}
-      {skill.note && <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-accent">{skill.note}</span>}
+      {skill.note && <span className={`font-mono text-[10px] uppercase tracking-[0.12em] ${skill.note === 'mais avançado' ? 'text-accent' : 'text-zinc-500'}`}>{skill.note}</span>}
     </li>
   )
 }
