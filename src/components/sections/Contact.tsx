@@ -1,11 +1,11 @@
 import Reveal from '../ui/Reveal'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
-import { contact, getSocials, whatsappUrl } from '../../data/socials'
+import { contact, getSocials } from '../../data/socials'
+import { profile } from '../../data/profile'
 
 export default function Contact() {
-  const wa = whatsappUrl()
-  const channels = getSocials()
+  const channels = getSocials(['email', 'linkedin', 'github', 'whatsapp'])
 
   return (
     <section id="contato" aria-labelledby="contato-title" className="py-24 md:py-32">
@@ -17,29 +17,35 @@ export default function Contact() {
           <div className="relative mx-auto max-w-2xl text-center">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Contato</p>
             <h2 id="contato-title" className="mt-5 text-4xl font-semibold leading-[1.05] sm:text-6xl">
-              Vamos trabalhar juntos?
+              Vamos conversar?
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed sm:text-lg">
-              Tem uma ideia, projeto ou negócio que precisa de uma solução digital? Entre em contato comigo.
+              Estou aberto a oportunidades de estágio, desenvolvimento de software e projetos em tecnologia.
             </p>
 
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              {wa && (
-                <Button href={wa} className="min-h-14 px-8 text-base">
-                  <Icon name="whatsapp" className="size-5" />
-                  Falar comigo pelo WhatsApp
-                </Button>
-              )}
               {contact.email && (
-                <Button href={`mailto:${contact.email}`} variant="ghost" className="min-h-14 px-8 text-base">
+                <Button href={`mailto:${contact.email}`} className="min-h-14 px-8 text-base">
                   <Icon name="mail" className="size-5" />
                   Enviar e-mail
+                </Button>
+              )}
+              {contact.linkedin && (
+                <Button href={contact.linkedin} variant="ghost" className="min-h-14 px-8 text-base">
+                  <Icon name="linkedin" className="size-5" />
+                  LinkedIn
+                </Button>
+              )}
+              {profile.resume && (
+                <Button href={profile.resume} download variant="ghost" className="min-h-14 px-8 text-base">
+                  <Icon name="arrowDown" className="size-5" />
+                  Baixar currículo
                 </Button>
               )}
             </div>
           </div>
 
-          <ul className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {channels.map((s) => (
               <li key={s.key}>
                 <a

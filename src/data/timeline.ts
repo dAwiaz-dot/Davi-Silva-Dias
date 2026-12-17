@@ -1,110 +1,85 @@
 /**
- * TRAJETÓRIA — "O que venho construindo"
- * Duas partes:
- *  - `areas`: as frentes em que atuo (cards grandes). `wide: true` ocupa 2 colunas no desktop.
- *  - `experiences`: coleção de projetos/experiências (cards menores). `projectId` liga ao case.
- * `hidden: true` esconde o item. Só informação real — campo sem dado, deixe vazio.
+ * TRAJETÓRIA
+ * Itens separados em 4 grupos. Dentro de cada grupo, o primeiro aparece em cima.
+ * `year`: só o que se sabe (ex.: '2026', 'Atual'). Vazio = não aparece.
+ * `projectId` liga o item ao case da seção Projetos. `hidden: true` esconde.
  */
-export type AreaIcon = 'web' | 'system' | 'marketing' | 'automation' | 'study' | 'spark'
+export type TimelineGroup = 'formacao' | 'experiencia' | 'projeto' | 'curso'
 
-export interface Area {
-  icon: AreaIcon
-  title: string
-  description: string
-  /** Número de destaque opcional (só dado real). */
-  stat?: { value: string; label: string }
-  tags: string[]
-  wide?: boolean
-  hidden?: boolean
+export const groupLabels: Record<TimelineGroup, string> = {
+  formacao: 'Formação',
+  experiencia: 'Experiências',
+  projeto: 'Projetos',
+  curso: 'Cursos e certificações',
 }
 
-export interface Experience {
+export const groupOrder: TimelineGroup[] = ['formacao', 'projeto', 'experiencia', 'curso']
+
+export interface TimelineItem {
+  group: TimelineGroup
   title: string
   place?: string
-  description: string
-  tags: string[]
-  period?: string
+  year?: string
+  description?: string
+  /** Etiqueta de status, ex.: 'Em andamento'. */
+  status?: string
   projectId?: string
   url?: string
   hidden?: boolean
 }
 
-export const areas: Area[] = [
-  {
-    icon: 'web',
-    title: 'Desenvolvimento Web',
-    description: 'Sites institucionais e landing pages para clínicas, comércio local e prestadores de serviço — do layout ao site publicado.',
-    stat: { value: '15', label: 'sites entregues para clientes' },
-    tags: ['HTML', 'CSS', 'JavaScript', 'Responsivo', 'SEO'],
-    wide: true,
-  },
-  {
-    icon: 'system',
-    title: 'Sistemas & Soluções',
-    description: 'Sistema de gestão da Nana Modas, em uso numa loja de verdade, com impressão de etiquetas em impressora térmica.',
-    tags: ['C#', '.NET', 'SQL'],
-  },
-  {
-    icon: 'marketing',
-    title: 'Marketing & Tráfego Pago',
-    description: 'Campanhas, criativos e copy para negócios locais, acompanhando os resultados de perto.',
-    tags: ['Meta Ads', 'Google Ads', 'Criativos', 'Copy'],
-  },
-  {
-    icon: 'automation',
-    title: 'Automação & IA',
-    description: 'Automação de mensagens no WhatsApp para a loja e IA no dia a dia para desenvolver e criar com mais agilidade.',
-    tags: ['WhatsApp', 'Claude', 'ChatGPT'],
-  },
-  {
-    icon: 'study',
-    title: 'Formação & Aprendizado',
-    description: 'Ciência da Computação na Unifenas (3º semestre), passagem por Engenharia de Software na Cruzeiro do Sul e cursos de C# (Itero) e Cybersecurity (BluePex).',
-    tags: ['Computação', 'C#', 'Cybersecurity'],
-  },
-]
+export const timeline: TimelineItem[] = [
+  // Formação
+  { group: 'formacao', title: 'Ciência da Computação', place: 'Unifenas', year: '2026', status: 'Em andamento', description: '3º semestre.' },
+  { group: 'formacao', title: 'Engenharia de Software', place: 'Cruzeiro do Sul', year: '2026', description: 'Cursado até o 2º semestre.' },
 
-export const experiences: Experience[] = [
+  // Projetos
   {
-    title: 'Nana Modas',
-    place: 'Sistema da loja',
-    description: 'Desenvolvimento e manutenção do sistema de gestão da loja.',
-    tags: ['C#', '.NET'],
-    period: '2026',
+    group: 'projeto',
+    title: 'Sistema de gestão da loja',
+    place: 'Nana Modas',
+    year: '2026',
+    status: 'Em uso',
+    description: 'Desenvolvimento e manutenção em C# / .NET, com impressão de etiquetas em impressora térmica.',
     projectId: 'programa-loja',
   },
   {
+    group: 'projeto',
+    title: 'Automação de mensagens no WhatsApp',
+    place: 'Nana Modas',
+    description: 'Automação de mensagens para a loja.',
+  },
+
+  // Experiências
+  {
+    group: 'experiencia',
+    title: 'Sites para clientes',
+    place: 'Freelance',
+    year: '2026',
+    description: '15 sites para clínicas, comércio local e prestadores de serviço.',
+  },
+  {
+    group: 'experiencia',
     title: 'Site e gestão de anúncios',
     place: 'Dr. Gutto Vilhena',
+    year: '2026',
     description: 'Site da clínica, anúncios (copy, criativos, campanhas) e textos para página de vendas.',
-    tags: ['Site', 'Meta Ads'],
-    period: '2026',
     projectId: 'dr-gutto',
   },
   {
-    title: 'Sites para empresas',
-    place: 'Freelance',
-    description: 'Sites para clínicas, comércio local e prestadores de serviço.',
-    tags: ['Web'],
-    period: '2026',
+    group: 'experiencia',
+    title: 'Tráfego pago e presença digital',
+    place: 'Clientes e Nana Modas',
+    year: 'Atual',
+    description: 'Criativos, copy, publicação e acompanhamento de campanhas.',
   },
-  {
-    title: 'Tráfego pago para clientes',
-    description: 'Copy, criativos, publicação e acompanhamento de campanhas.',
-    tags: ['Tráfego'],
-    period: 'Atual',
-  },
-  {
-    title: 'Presença digital',
-    place: 'Nana Modas',
-    description: 'Materiais de divulgação, comunicação com clientes e anúncios.',
-    tags: ['Marketing'],
-    period: '2026',
-  },
+
+  // Cursos e certificações
+  { group: 'curso', title: 'Curso de C#', place: 'Itero', year: '2026', status: 'Concluído' },
+  { group: 'curso', title: 'Cybersecurity', place: 'BluePex', year: '2026' },
 
   // MODELO — preencha e remova `hidden: true`
-  { title: 'TODO: projeto ou curso', place: 'TODO', description: 'TODO', tags: [], period: 'TODO', hidden: true },
+  { group: 'curso', title: 'TODO: nome do certificado', place: 'TODO: emissor', year: 'TODO', url: 'TODO', hidden: true },
 ]
 
-export const visibleAreas = areas.filter((a) => !a.hidden)
-export const visibleExperiences = experiences.filter((e) => !e.hidden)
+export const visibleTimeline = timeline.filter((t) => !t.hidden)

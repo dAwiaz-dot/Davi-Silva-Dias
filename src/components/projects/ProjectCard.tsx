@@ -28,7 +28,13 @@ export default function ProjectCard({ project, onOpen }: Props) {
         </div>
 
         <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
-        <p className="mt-1 text-sm text-zinc-400">{project.client}</p>
+        <p className="mt-1 text-sm text-zinc-400">Cliente: {project.client}</p>
+        {project.role && (
+          <p className="mt-3 text-sm text-zinc-300">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">Meu papel · </span>
+            {project.role}
+          </p>
+        )}
         <p className="mt-4 text-[15px] leading-relaxed">{project.summary}</p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias e áreas">

@@ -76,17 +76,17 @@ export default function Projects() {
           eyebrow="Projetos"
           title={
             <>
-              Trabalhos reais, <span className="text-zinc-400">para negócios reais.</span>
+              O que já construí, <span className="text-zinc-400">em projetos reais.</span>
             </>
           }
-          description="Sistemas, sites e campanhas que desenvolvi para clientes. Abra um projeto para ver o case completo."
+          description="Um sistema em C# em uso numa loja e sites feitos para clientes. Abra um projeto para ver o problema, o que eu fiz e as tecnologias."
         />
 
         {featuredProject && <FeaturedProject project={featuredProject} onOpen={open} />}
 
         <div className="mt-20 mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal as="h3" className="text-2xl font-semibold sm:text-3xl">
-            Sites e campanhas
+            Sites para clientes
           </Reveal>
           {false && filters.length > 2 && (
             <Reveal className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">

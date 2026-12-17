@@ -7,9 +7,9 @@ export default function Footer() {
       <div className="container-page flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div>
           <p className="font-display text-lg font-semibold text-zinc-50">{profile.name}</p>
-          <p className="mt-1 text-sm">{profile.role}</p>
+          <p className="mt-1 text-sm">{profile.roleShort}</p>
         </div>
-        <SocialIcons keys={['instagram', 'linkedin', 'github', 'email']} />
+        <SocialIcons keys={['github', 'linkedin', 'email']} />
       </div>
       <div className="container-page mt-10 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:justify-between">
         <p>

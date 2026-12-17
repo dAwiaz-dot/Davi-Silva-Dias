@@ -29,6 +29,8 @@ export interface Project {
   /** Linha curta abaixo do nome (tipo de negócio, cidade). */
   client: string
   categories: Category[]
+  /** Meu papel no projeto (o que EU fiz). */
+  role?: string
   /** Rótulo da categoria no card, ex.: 'Desenvolvimento de Software'. */
   label: string
   summary: string
@@ -64,7 +66,8 @@ export const projects: Project[] = [
   {
     id: 'programa-loja',
     title: 'Nana Modas',
-    client: 'Nana Modas · loja de roupas',
+    client: 'Nana Modas · loja de roupas da família',
+    role: 'Desenvolvimento e manutenção do sistema',
     categories: ['sistemas'],
     label: 'Desenvolvimento de Software',
     summary: 'Sistema de gestão desenvolvido para a operação do dia a dia de uma loja de roupas.',
@@ -93,6 +96,7 @@ export const projects: Project[] = [
     id: 'dr-gutto',
     title: 'Dr. Gutto',
     client: 'Cirurgião-dentista em Alfenas-MG',
+    role: 'Site, criativos e gestão dos anúncios',
     categories: ['sites', 'trafego'],
     label: 'Site · Tráfego Pago & Anúncios',
     summary: 'Site institucional da clínica e campanhas de anúncios para levar pacientes até o agendamento.',
@@ -128,6 +132,7 @@ export const projects: Project[] = [
     id: 'du-bebidas',
     title: 'Du Bebidas',
     client: 'Adega em Alfenas-MG',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Site · Pedidos online',
     summary: 'Site com catálogo, pedidos online e painel administrativo para a gestão da adega.',
@@ -145,6 +150,7 @@ export const projects: Project[] = [
     id: 'mac-climatizacao',
     title: 'Mac Climatização',
     client: 'Ar-condicionado em Alfenas-MG',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Site institucional',
     summary: 'Site institucional focado em levar o visitante direto ao pedido de orçamento.',
@@ -162,6 +168,7 @@ export const projects: Project[] = [
     id: 'dra-jessica',
     title: 'Dra. Jessica Daniela',
     client: 'Dentista em Varginha-MG',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Site institucional',
     summary: 'Site para consultório odontológico especializado em facetas e harmonização.',
@@ -178,6 +185,7 @@ export const projects: Project[] = [
     id: 'dra-bianca',
     title: 'Dra. Bianca Pietrosante',
     client: 'Endodontista em São Bernardo do Campo-SP',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Landing page',
     summary: 'Landing page para dentista especialista em tratamento de canal.',
@@ -194,6 +202,7 @@ export const projects: Project[] = [
     id: 'andrea-malta',
     title: 'Andréa Malta',
     client: 'Nutricionista em Campinas-SP',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Site institucional',
     summary: 'Site para nutricionista com atendimento presencial e online.',
@@ -215,6 +224,7 @@ export const projects: Project[] = [
     id: 'nome-do-site',
     title: 'Nome do cliente',
     client: 'Tipo de negócio em Cidade-UF',
+    role: 'Desenvolvimento do site',
     categories: ['sites'],
     label: 'Site institucional',
     summary: 'Uma frase sobre o projeto.',
@@ -232,6 +242,7 @@ export const projects: Project[] = [
     id: 'nome-do-sistema',
     title: 'Nome do sistema',
     client: 'Para quem é',
+    role: 'Desenvolvimento do site',
     categories: ['sistemas'],
     label: 'Desenvolvimento de Software',
     summary: 'O que o sistema faz, em uma frase.',

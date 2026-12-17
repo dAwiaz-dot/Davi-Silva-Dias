@@ -23,7 +23,6 @@ Tudo fica em `src/data/`. Não é preciso mexer nos componentes.
 | `socials.ts` | WhatsApp, e-mail, Instagram, LinkedIn e GitHub |
 | `projects.ts` | projetos e cases: imagem, galeria, objetivo, o que foi feito (modelos no fim do arquivo) |
 | `skills.ts` | habilidades (sem níveis) |
-| `services.ts` | serviços |
 | `timeline.ts` | trajetória: formação, cursos, trabalhos |
 
 - Imagens de projetos ficam em `public/images/projetos/`. A galeria de um case é a lista `gallery` do projeto.
@@ -39,7 +38,7 @@ src/
   data/                 conteúdo editável
   components/
     layout/             Navbar, Footer, botão do WhatsApp
-    sections/           Hero, Sobre, Habilidades, Projetos, Serviços, Trajetória, Contato
+    sections/           Hero, Sobre, Projetos, Habilidades, Trajetória, Contato
     projects/           destaque, card e case dos projetos
     ui/                 Button, Icon, Reveal, Spotlight, BrowserFrame, Portrait…
 ```

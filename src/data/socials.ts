@@ -7,7 +7,7 @@ import type { IconName } from '../components/ui/Icon'
 export const contact = {
   /** Só números, com DDI e DDD. Ex.: '5535999999999' */
   whatsapp: '5535998731086',
-  whatsappMessage: 'Olá, Davi! Vi seu portfólio e quero conversar sobre um projeto.',
+  whatsappMessage: 'Olá, Davi! Vi seu portfólio e gostaria de conversar.',
   email: 'davl.diassocial@gmail.com',
   instagram: 'https://instagram.com/davl_sllva',
   linkedin: 'https://www.linkedin.com/in/davi-silva-dias-6b5a16394/',
@@ -35,7 +35,7 @@ const handle = (url: string) =>
 export function getSocials(keys: SocialKey[] = ['whatsapp', 'email', 'instagram', 'linkedin', 'github']): SocialLink[] {
   const all: Record<SocialKey, SocialLink | null> = {
     whatsapp: contact.whatsapp
-      ? { key: 'whatsapp', label: 'WhatsApp', href: whatsappUrl(), icon: 'whatsapp', display: 'Resposta mais rápida' }
+      ? { key: 'whatsapp', label: 'WhatsApp', href: whatsappUrl(), icon: 'whatsapp', display: '(35) 99873-1086' }
       : null,
     email: contact.email
       ? { key: 'email', label: 'E-mail', href: `mailto:${contact.email}`, icon: 'mail', display: contact.email }

@@ -32,8 +32,6 @@ function useParallax(factor: number) {
 
 export default function Hero() {
   const bg = useParallax(0.18)
-  const [first, ...rest] = profile.headline.split(' em ')
-  const highlighted = rest.join(' em ')
 
   return (
     <section id="inicio" aria-labelledby="hero-title" className="relative overflow-hidden pt-32 pb-20 md:pt-40 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28">
@@ -48,43 +46,54 @@ export default function Hero() {
 
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
-          <p className="animate-fade-up glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-xs text-zinc-300" style={d(0)}>
-            <span className="animate-pulse-dot size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {profile.role}
-          </p>
+          {profile.availability && (
+            <p className="animate-fade-up glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-xs text-zinc-300" style={d(0)}>
+              <span className="animate-pulse-dot size-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {profile.availability}
+            </p>
+          )}
 
           <h1 id="hero-title" className="mt-8">
-            <span className="animate-fade-up block font-display text-lg font-medium text-zinc-400 sm:text-xl" style={d(80)}>
+            <span
+              className="animate-fade-up block text-[2.9rem] font-semibold leading-[1.02] text-zinc-50 sm:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]"
+              style={d(80)}
+            >
               {profile.name}
             </span>
-            <span
-              className="animate-fade-up mt-3 block text-[2.6rem] font-semibold leading-[1.04] text-zinc-50 sm:text-6xl lg:text-[3.9rem] xl:text-[4.35rem]"
-              style={d(160)}
-            >
-              {highlighted ? (
-                <>
-                  {first} em <span className="text-gradient">{highlighted}</span>
-                </>
-              ) : (
-                profile.headline
-              )}
+            <span className="animate-fade-up mt-5 block font-display text-lg font-medium leading-snug text-zinc-100 sm:text-2xl" style={d(160)}>
+              {profile.role.split(' | ').map((part, i) => (
+                <span key={part} className={i ? 'block text-zinc-400' : 'block'}>
+                  {part}
+                </span>
+              ))}
             </span>
           </h1>
 
-          <p className="animate-fade-up mt-7 max-w-xl text-base leading-relaxed sm:text-lg" style={d(260)}>
+          <p className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed sm:text-lg" style={d(240)}>
             {profile.description}
           </p>
 
-          <div className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(340)}>
+          <div className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={d(320)}>
             <Button href="#projetos">
               Ver meus projetos
               <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
             <Button href="#contato" variant="ghost">
-              Entrar em contato
+              Entre em contato
             </Button>
-            <SocialIcons keys={['github', 'instagram', 'linkedin']} className="justify-center sm:ml-3" />
+            <SocialIcons keys={['github', 'linkedin', 'email']} className="justify-center sm:ml-3" />
           </div>
+
+          {profile.resume && (
+            <p className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm sm:justify-start" style={d(380)}>
+              <a href={profile.resume} download className="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline">
+                <Icon name="arrowDown" className="size-4" /> Baixar currículo
+              </a>
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-300 underline-offset-4 hover:text-zinc-50 hover:underline">
+                Ver currículo <Icon name="arrowUpRight" className="size-3.5" />
+              </a>
+            </p>
+          )}
 
           <ul className="animate-fade-up mt-12 grid gap-3 border-t border-white/5 pt-8 sm:grid-cols-3" style={d(440)}>
             {profile.highlights.map((h) => (
@@ -96,15 +105,15 @@ export default function Hero() {
           </ul>
         </div>
 
-        {/* Foto com selos flutuantes */}
+        {/* Foto com selos */}
         <div className="animate-fade-up relative mx-auto w-full max-w-[22rem] lg:max-w-none" style={d(300)}>
           <div aria-hidden="true" className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-b from-accent/15 via-transparent to-transparent blur-2xl" />
           <Portrait priority className="relative" />
           <span className="animate-float glass absolute left-5 top-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100">
-            <Icon name="code" className="size-4 text-accent" /> Sites & sistemas
+            <Icon name="code" className="size-4 text-accent" /> C# · .NET
           </span>
           <span className="animate-float-late glass absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-100">
-            <Icon name="chart" className="size-4 text-accent" /> Tráfego pago
+            <Icon name="book" className="size-4 text-accent" /> Unifenas
           </span>
           <span className="glass absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-zinc-200">
             <Icon name="pin" className="size-3.5 text-accent" /> {profile.city}

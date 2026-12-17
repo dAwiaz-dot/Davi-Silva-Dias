@@ -1,13 +1,15 @@
 import type { BrandIconName } from './brandIcons'
 
 /**
- * HABILIDADES / TECNOLOGIAS
+ * HABILIDADES
  * Só o que é usado de verdade — sem porcentagens nem níveis.
  * `icon`: ícone oficial (src/data/brandIcons.ts). Sem ícone = aparece só o nome.
+ * `note`: observação curta ao lado do nome (ex.: 'mais avançado').
  */
 export interface Skill {
   name: string
   icon?: BrandIconName
+  note?: string
 }
 
 export interface SkillGroup {
@@ -15,35 +17,32 @@ export interface SkillGroup {
   skills: Skill[]
 }
 
-export const skillGroups: SkillGroup[] = [
+/** Conhecimentos atuais: aparecem nos projetos e no currículo. */
+export const currentSkills: SkillGroup[] = [
   {
-    title: 'Front-end',
-    skills: [{ name: 'HTML', icon: 'html' }, { name: 'CSS', icon: 'css' }, { name: 'JavaScript', icon: 'javascript' }],
-  },
-  {
-    title: 'Back-end',
-    skills: [{ name: 'C# / .NET', icon: 'dotnet' }, { name: 'C++', icon: 'cplusplus' }],
-  },
-  {
-    title: 'Banco de dados',
-    skills: [{ name: 'SQL', icon: 'sqlite' }],
+    title: 'Linguagens',
+    skills: [
+      { name: 'C#', icon: 'dotnet', note: 'mais avançado' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'HTML', icon: 'html' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'SQL', icon: 'sqlite' },
+      { name: 'C++', icon: 'cplusplus' },
+    ],
   },
   {
     title: 'Ferramentas',
     skills: [{ name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' }, { name: 'Claude', icon: 'claude' }, { name: 'ChatGPT' }],
   },
-  {
-    title: 'Marketing digital',
-    skills: [
-      { name: 'Meta Ads', icon: 'meta' },
-      { name: 'Google Ads', icon: 'googleads' },
-      { name: 'Tráfego pago' },
-      { name: 'Criativos' },
-      { name: 'Canva' },
-      { name: 'CapCut' },
-    ],
-  },
 ]
 
-/** Linha complementar abaixo das habilidades. */
-export const skillNotes = ['Inglês para leitura e escrita']
+/** Em aprendizado: o que estou estudando ou aprofundando agora. */
+export const learning: { name: string; detail: string }[] = [
+  { name: 'C# / .NET a fundo', detail: 'Fundamentos, orientação a objetos e APIs' },
+  { name: 'SQL e banco de dados', detail: 'Consultas e modelagem de dados' },
+  { name: 'React e TypeScript', detail: 'Front-end moderno, componentizado e tipado' },
+  { name: 'Estruturas de dados e algoritmos', detail: 'A base da faculdade, na prática' },
+]
+
+/** Outras áreas em que também atuo (linha discreta no fim da seção). */
+export const otherSkills = ['Meta Ads', 'Google Ads', 'Canva', 'CapCut', 'Inglês para leitura e escrita']

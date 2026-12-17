@@ -23,7 +23,7 @@ export default function FeaturedProject({ project, onOpen }: Props) {
           <div className="px-2 pb-2 sm:px-0 sm:pb-0">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
               <Icon name="star" className="size-3.5" />
-              Projeto em destaque
+              Desenvolvimento de software
             </p>
             <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">{project.title}</h3>
             <p className="mt-2 text-sm text-zinc-400">
@@ -41,11 +41,24 @@ export default function FeaturedProject({ project, onOpen }: Props) {
                   </dd>
                 </div>
               )}
+              {project.role && (
+                <div className="rounded-2xl border border-white/5 bg-ink-950/40 p-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">Meu papel</dt>
+                  <dd className="mt-1.5 text-zinc-100">{project.role}</dd>
+                </div>
+              )}
               <div className="rounded-2xl border border-white/5 bg-ink-950/40 p-4">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">Tecnologias</dt>
                 <dd className="mt-1.5 text-zinc-100">{project.tech.join(' · ')}</dd>
               </div>
             </dl>
+
+            {project.problem && (
+              <p className="mt-5 text-sm leading-relaxed text-zinc-400">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300">Problema · </span>
+                {project.problem}
+              </p>
+            )}
 
             {project.features && project.features.length > 0 && (
               <ul className="mt-6 space-y-2.5 text-sm">

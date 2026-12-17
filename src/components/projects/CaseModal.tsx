@@ -50,6 +50,7 @@ export default function CaseModal({ project, onClose }: Props) {
     ? [
         { label: 'Categoria', value: p.categories.map((c) => categoryLabels[c]).join(' · ') },
         { label: 'Cliente', value: p.client },
+        p.role ? { label: 'Meu papel', value: p.role } : null,
         p.year ? { label: 'Ano', value: p.year } : null,
         p.status ? { label: 'Status', value: p.status } : null,
       ].filter((m): m is { label: string; value: string } => m !== null)

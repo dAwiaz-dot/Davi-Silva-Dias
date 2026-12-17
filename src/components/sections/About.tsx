@@ -26,7 +26,7 @@ export default function About() {
             {[...profile.stats, { value: String(visibleProjects.length), label: 'projetos reais no portfólio' }]
               .filter((s) => s.value)
               .map((s) => (
-                <div key={s.label} className="flex flex-col-reverse">
+                <div key={s.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-1.5 text-xs leading-snug text-zinc-400 sm:text-sm">{s.label}</dt>
                   <dd className="font-display text-3xl font-semibold tabular-nums text-zinc-50 sm:text-4xl">
                     {s.value}

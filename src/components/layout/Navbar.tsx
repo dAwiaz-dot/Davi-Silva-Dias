@@ -3,9 +3,8 @@ import Icon from '../ui/Icon'
 import { profile } from '../../data/profile'
 
 const links = [
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#projetos', label: 'Projetos' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#projetos', label: 'Projetos' },
   { href: '#habilidades', label: 'Habilidades' },
   { href: '#trajetoria', label: 'Trajetória' },
 ]
