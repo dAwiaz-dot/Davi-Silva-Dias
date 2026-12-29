@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import Portrait from '../ui/Portrait'
-import SocialIcons from '../ui/SocialIcons'
+import { getSocials } from '../../data/socials'
 import { profile } from '../../data/profile'
 
 const d = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
@@ -32,9 +32,10 @@ function useParallax(factor: number) {
 
 export default function Hero() {
   const bg = useParallax(0.18)
+  const socials = getSocials(['github', 'linkedin'])
 
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="relative overflow-hidden pt-32 pb-20 md:pt-40 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28">
+    <section id="inicio" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-40 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div ref={bg} className="absolute inset-0 will-change-transform">
           <div className="hero-grid absolute inset-0" />
@@ -47,53 +48,48 @@ export default function Hero() {
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           {profile.availability && (
-            <p className="animate-fade-up glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-xs text-zinc-300" style={d(0)}>
+            <p className="animate-fade-up glass mb-5 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-xs text-zinc-300" style={d(0)}>
               <span className="animate-pulse-dot size-1.5 rounded-full bg-accent" aria-hidden="true" />
               {profile.availability}
             </p>
           )}
 
-          <h1 id="hero-title" className="mt-8">
-            <span
-              className="animate-fade-up block text-[2.9rem] font-semibold leading-[1.02] text-zinc-50 sm:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]"
-              style={d(80)}
-            >
-              {profile.name}
-            </span>
-            <span className="animate-fade-up mt-5 block font-display text-lg font-medium leading-snug text-zinc-100 sm:text-2xl" style={d(160)}>
-              {profile.role.split(' | ').map((part, i) => (
-                <span key={part} className={i ? 'block text-zinc-400' : 'block'}>
-                  {part}
-                </span>
-              ))}
-            </span>
+          <p className="animate-fade-up mb-2 font-display text-2xl font-semibold text-zinc-50 sm:text-3xl" style={d(80)}>
+            {profile.name}
+          </p>
+          <p className="animate-fade-up mb-5 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base" style={d(120)}>
+            {profile.role}
+          </p>
+          <h1
+            id="hero-title"
+            className="animate-fade-up max-w-[16ch] text-[clamp(2.35rem,5.3vw,4.2rem)] font-semibold leading-[1.04] text-zinc-50"
+            style={d(160)}
+          >
+            {profile.headline}
           </h1>
 
           <p className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed sm:text-lg" style={d(240)}>
             {profile.description}
           </p>
 
-          <div className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={d(320)}>
-            <Button href="#projetos">
+          <div className="animate-fade-up mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap" style={d(320)}>
+            <Button href="#projetos" className="min-w-0 text-center max-sm:px-2 lg:px-4">
               Ver meus projetos
-              <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-0.5" />
+              <Icon name="arrowRight" className="hidden size-4 shrink-0 sm:block" />
             </Button>
-            <Button href="#contato" variant="ghost">
-              Entre em contato
-            </Button>
-            <SocialIcons keys={['github', 'linkedin', 'email']} className="justify-center sm:ml-3" />
+            {profile.resume && (
+              <Button href={profile.resume} download variant="ghost" className="min-w-0 text-center max-sm:px-2 lg:px-4">
+                <Icon name="arrowDown" className="size-4 shrink-0" />
+                Baixar currículo
+              </Button>
+            )}
+            {socials.map((social) => (
+              <Button key={social.key} href={social.href} variant="ghost" className="min-w-0 text-center max-sm:px-2 lg:px-4">
+                <Icon name={social.icon} className="size-4" />
+                {social.label}
+              </Button>
+            ))}
           </div>
-
-          {profile.resume && (
-            <p className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm sm:justify-start" style={d(380)}>
-              <a href={profile.resume} download className="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline">
-                <Icon name="arrowDown" className="size-4" /> Baixar currículo
-              </a>
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-300 underline-offset-4 hover:text-zinc-50 hover:underline">
-                Ver currículo <Icon name="arrowUpRight" className="size-3.5" />
-              </a>
-            </p>
-          )}
 
           <ul className="animate-fade-up mt-12 grid gap-3 border-t border-white/5 pt-8 sm:grid-cols-3" style={d(440)}>
             {profile.highlights.map((h) => (

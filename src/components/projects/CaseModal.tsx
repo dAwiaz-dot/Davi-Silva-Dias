@@ -42,13 +42,12 @@ export default function CaseModal({ project, onClose }: Props) {
       dialog.scrollTop = 0
     }
     if (!project && dialog.open) dialog.close()
-    document.body.style.overflow = project ? 'hidden' : ''
   }, [project])
 
   const p = project
   const meta = p
     ? [
-        { label: 'Categoria', value: p.categories.map((c) => categoryLabels[c]).join(' · ') },
+        { label: 'Categoria', value: categoryLabels[p.category] },
         { label: 'Cliente', value: p.client },
         p.role ? { label: 'Meu papel', value: p.role } : null,
         p.year ? { label: 'Ano', value: p.year } : null,
@@ -59,7 +58,10 @@ export default function CaseModal({ project, onClose }: Props) {
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="case-title"
       className="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-ink-950 p-0 text-zinc-400 sm:m-auto sm:h-auto sm:max-h-[92svh] sm:w-[calc(100%-2rem)] sm:max-w-4xl sm:rounded-[2rem] sm:border sm:border-white/10 sm:bg-ink-900"
@@ -72,6 +74,7 @@ export default function CaseModal({ project, onClose }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Fechar case"
+              autoFocus
               className="grid size-10 place-items-center rounded-full border border-white/10 text-zinc-200 transition-colors hover:border-white/25"
             >
               <Icon name="close" className="size-5" />
@@ -84,9 +87,10 @@ export default function CaseModal({ project, onClose }: Props) {
             </h2>
             <p className="mt-3 text-zinc-400">{p.client}</p>
 
-            <div className="mt-8">
+            <figure className="mt-8">
               <BrowserFrame src={p.image} alt={p.imageAlt} domain={p.domain} priority />
-            </div>
+              {p.imageCaption && <figcaption className="mt-2 text-sm text-zinc-400">{p.imageCaption}</figcaption>}
+            </figure>
 
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/5 bg-white/5 lg:grid-cols-4">
               {meta.map((m) => (
@@ -127,6 +131,18 @@ export default function CaseModal({ project, onClose }: Props) {
               </Block>
             )}
 
+            {p.challenges?.length ? (
+              <Block title="Desafios técnicos"><CheckList items={p.challenges} /></Block>
+            ) : null}
+
+            {p.lessons?.length ? (
+              <Block title="O que aprendi"><CheckList items={p.lessons} /></Block>
+            ) : null}
+
+            {p.nextSteps?.length ? (
+              <Block title="Possíveis melhorias"><CheckList items={p.nextSteps} /></Block>
+            ) : null}
+
             {p.inDevelopment && p.inDevelopment.length > 0 && (
               <Block title="Em desenvolvimento">
                 <ul className="space-y-2 text-sm text-zinc-300">
@@ -148,26 +164,29 @@ export default function CaseModal({ project, onClose }: Props) {
             </Block>
 
             {p.gallery && p.gallery.length > 0 && (
-              <Block title="Galeria">
+              <Block title="Capturas de tela">
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {p.gallery.map((g) => (
-                    <li key={g.src} className={g.shape === 'wide' ? 'col-span-2' : ''}>
-                      <a
-                        href={g.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group block overflow-hidden rounded-xl border border-white/10"
-                      >
-                        <img
-                          src={g.src}
-                          alt={g.alt}
-                          loading="lazy"
-                          decoding="async"
-                          width={800}
-                          height={g.shape === 'wide' ? 500 : 800}
-                          className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${g.shape === 'wide' ? 'aspect-[16/10]' : 'aspect-square'}`}
-                        />
-                      </a>
+                  {p.gallery.map((image) => (
+                    <li key={image.src} className={image.shape === 'square' ? '' : 'col-span-full'}>
+                      <figure>
+                        <a
+                          href={image.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block overflow-hidden rounded-xl border border-white/10"
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            decoding="async"
+                            width={image.width ?? 800}
+                            height={image.height ?? (image.shape === 'square' ? 800 : 500)}
+                            className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        </a>
+                        {image.caption && <figcaption className="mt-2 text-sm text-zinc-400">{image.caption}</figcaption>}
+                      </figure>
                     </li>
                   ))}
                 </ul>

@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon'
 import { profile } from '../../data/profile'
 
 const links = [
-  { href: '#sobre', label: 'Sobre' },
+  { href: '#inicio', label: 'Início' },
+  { href: '#sobre', label: 'Sobre mim' },
   { href: '#projetos', label: 'Projetos' },
   { href: '#habilidades', label: 'Habilidades' },
-  { href: '#trajetoria', label: 'Trajetória' },
+  { href: '#formacao', label: 'Formação' },
+  { href: '#contato', label: 'Contato' },
 ]
 
 /** Descobre qual seção está na tela para destacar o link certo. */
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState('')
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
@@ -26,12 +29,13 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-const sectionIds = ['inicio', ...links.map((l) => l.href.slice(1)), 'contato']
+const sectionIds = links.map((link) => link.href.slice(1))
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useActiveSection(sectionIds)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -41,11 +45,20 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false) }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    desktop.addEventListener('change', closeOnDesktop)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   return (
@@ -56,7 +69,7 @@ export default function Navbar() {
           scrolled || open ? 'glass bg-ink-950/60 shadow-2xl shadow-black/40' : 'border border-transparent'
         }`}
       >
-        <a href="#inicio" className="flex items-center gap-2.5 font-display text-sm font-semibold text-zinc-50">
+        <a href="#inicio" aria-label={`${profile.name}, início`} className="flex items-center gap-2.5 font-display text-sm font-semibold text-zinc-50">
           <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-xs">DS</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
@@ -68,7 +81,7 @@ export default function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
                   className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
                     isActive ? 'bg-white/[0.06] text-zinc-50' : 'text-zinc-400 hover:text-zinc-50'
                   }`}
@@ -80,14 +93,8 @@ export default function Navbar() {
           })}
         </ul>
 
-        <a
-          href="#contato"
-          className="hidden rounded-full bg-zinc-50 px-4 py-2 text-sm font-medium text-ink-950 transition-colors hover:bg-white md:inline-flex"
-        >
-          Contato
-        </a>
-
         <button
+          ref={menuButton}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
@@ -97,32 +104,35 @@ export default function Navbar() {
         >
           <Icon name={open ? 'close' : 'menu'} />
         </button>
-      </nav>
 
-      {/* Menu mobile: tela cheia, links grandes */}
-      <div
-        id="menu-mobile"
-        className={`glass fixed inset-x-3 top-[4.75rem] bottom-3 flex flex-col rounded-2xl bg-ink-950/95 p-6 transition-all duration-300 md:hidden ${
-          open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0'
-        }`}
-      >
-        <ul className="flex flex-col">
-          {[...links, { href: '#contato', label: 'Contato' }].map((l, i) => (
-            <li key={l.href} className="border-b border-white/5">
-              <a
-                href={l.href}
-                onClick={() => setOpen(false)}
-                tabIndex={open ? 0 : -1}
-                className="flex items-center justify-between py-5 font-display text-2xl text-zinc-100"
-              >
-                {l.label}
-                <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-auto text-sm text-zinc-400">{profile.role}</p>
-      </div>
+        {/* Os mesmos destinos do menu desktop. */}
+        <div
+          id="menu-mobile"
+          data-open={open}
+          onBlur={(event) => {
+            if (event.relatedTarget !== menuButton.current && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+          }}
+          className={`glass fixed inset-x-3 top-[4.75rem] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl bg-ink-950/95 p-4 transition-all duration-300 md:hidden ${
+            open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0'
+          }`}
+        >
+          <ul>
+            {links.map((link) => (
+              <li key={link.href} className="border-b border-white/5 last:border-b-0">
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  tabIndex={open ? 0 : -1}
+                  aria-current={active === link.href.slice(1) ? 'location' : undefined}
+                  className="block rounded-lg px-2 py-4 font-display text-xl text-zinc-100"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
     </header>
   )
 }

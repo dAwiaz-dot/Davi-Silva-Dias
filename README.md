@@ -1,48 +1,43 @@
-# Davi Silva Dias — Portfólio
+# Portfólio de Davi Silva Dias
 
-Portfólio pessoal: desenvolvimento web, sistemas e marketing digital.
+Portfólio de um estudante de Ciência da Computação na Unifenas com experiência prática em sites e sistemas. O projeto em destaque é o sistema de gestão da Naná Modas.
 
-**Stack:** React 19 · Vite · TypeScript · Tailwind CSS v4
+## Executar localmente
 
-## Rodar
+Requer Node.js compatível com a versão do Vite declarada no projeto.
 
 ```bash
-npm install
-npm run dev      # desenvolvimento
-npm run build    # versão de produção em dist/
-npm run preview  # testar o build
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-## Editar conteúdo
+O build verifica os tipos e gera os arquivos estáticos em `dist/`. O repositório tem scripts de desenvolvimento, build e prévia.
 
-Tudo fica em `src/data/`. Não é preciso mexer nos componentes.
+## Atualizar o conteúdo
 
-| Arquivo | O que tem |
-|---|---|
-| `profile.ts` | nome, frase principal, textos, foto e cidade |
-| `socials.ts` | WhatsApp, e-mail, Instagram, LinkedIn e GitHub |
-| `projects.ts` | projetos e cases: imagem, galeria, objetivo, o que foi feito (modelos no fim do arquivo) |
-| `skills.ts` | habilidades (sem níveis) |
-| `timeline.ts` | trajetória: formação, cursos, trabalhos |
+| Arquivo | O que editar |
+| --- | --- |
+| `src/data/profile.ts` | Apresentação, fotos e caminho do PDF. Preencha `availability` quando o status estiver confirmado. |
+| `src/data/socials.ts` | E-mail, WhatsApp, LinkedIn e GitHub. |
+| `src/data/projects.ts` | Categorias, informações dos cases, fotos e links. |
+| `src/data/skills.ts` | Experiência prática, estudos e conhecimentos complementares. |
+| `src/data/timeline.ts` | Graduação, cursos e certificados. O campo `url` aceita o link público de um certificado. |
+| `public/curriculo.pdf` | Versão para download do currículo. |
+| `index.html` | Título, descrição e apresentação em prévias de links. |
 
-- Imagens de projetos ficam em `public/images/projetos/`. A galeria de um case é a lista `gallery` do projeto.
-- Cada case tem endereço próprio: `/#case/<id>` (dá para mandar o link direto).
-- A cor de destaque é `--color-accent`, em `src/index.css`.
-- Contatos vazios ficam escondidos automaticamente.
-- Os avisos amarelos só aparecem em `npm run dev`. No site publicado eles somem.
+Para adicionar um projeto acadêmico ou pessoal, use as categorias `academicos` e `pessoais`. O filtro da página mostra as categorias que têm projetos. `featured: true` destaca o projeto principal.
 
-## Estrutura
+Use capturas de um ambiente de demonstração sem dados de clientes, credenciais ou informações comerciais internas. As imagens ficam em `public/images/projetos/`. Preencha `alt` com o que aparece na captura.
 
-```
-src/
-  data/                 conteúdo editável
-  components/
-    layout/             Navbar, Footer, botão do WhatsApp
-    sections/           Hero, Sobre, Projetos, Habilidades, Trajetória, Contato
-    projects/           destaque, card e case dos projetos
-    ui/                 Button, Icon, Reveal, Spotlight, BrowserFrame, Portrait…
-```
+## Como o site funciona
 
-## Publicar
+- **React e TypeScript.** Os componentes de `src/components/` recebem os dados de `src/data/`. O TypeScript verifica, por exemplo, se cada projeto usa uma categoria válida.
+- **Tailwind.** A paleta, as fontes e as animações estão em `src/index.css`. As classes responsivas controlam as colunas, a tipografia e o menu conforme a largura da tela.
+- **Cases.** Cada projeto pode ser compartilhado pelo endereço `/#case/<id>`. O React lê o trecho que vem depois de `#` e abre um `<dialog>` nativo. O navegador oferece navegação pelo histórico, controle de foco e fechamento por Escape.
+- **Pré-renderização.** No build, o React gera o HTML inicial e o script `scripts/prerender.mjs` o insere em `dist/index.html`. O conteúdo chega no HTML, e o React conecta as interações quando o JavaScript termina de carregar. Essa etapa se chama hidratação.
 
-Funciona em Vercel ou Netlify sem configuração extra: build `npm run build`, pasta `dist`.
+## Vercel
+
+Use `npm run build` como comando de build e `dist` como diretório de saída. O site publicado é estático. A prévia local pode ser usada para revisar as mudanças antes de publicar.

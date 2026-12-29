@@ -11,16 +11,21 @@ interface Props {
 }
 
 export default function Portrait({ className = '', priority = false, src = profile.photo, focus = profile.photoFocus }: Props) {
+  const responsivePhoto = src === profile.photo && profile.photoSmall
+
   return (
     <div className={`relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-800 ${className}`}>
       {src ? (
         <img
           src={src}
+          srcSet={responsivePhoto ? `${profile.photoSmall} 480w, ${src} 900w` : undefined}
+          sizes={responsivePhoto ? '(min-width: 1024px) 420px, (min-width: 400px) 352px, calc(100vw - 40px)' : undefined}
           alt={`Foto de ${profile.name}`}
           width={900}
           height={1125}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          fetchPriority={priority ? 'high' : undefined}
           style={{ objectPosition: focus }}
           className="size-full object-cover"
         />

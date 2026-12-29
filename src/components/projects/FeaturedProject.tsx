@@ -1,7 +1,7 @@
 import BrowserFrame from '../ui/BrowserFrame'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
-import type { Project } from '../../data/projects'
+import { categoryLabels, type Project } from '../../data/projects'
 
 interface Props {
   project: Project
@@ -16,18 +16,18 @@ export default function FeaturedProject({ project, onOpen }: Props) {
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-accent/[0.08] blur-[100px]" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
-          <button type="button" onClick={() => onOpen(project)} tabIndex={-1} aria-hidden="true" className="block text-left">
+          <button type="button" onClick={() => onOpen(project)} tabIndex={-1} aria-label={`Abrir case: ${project.title}`} className="block text-left">
             <BrowserFrame src={project.image} alt={project.imageAlt} domain={project.domain} />
           </button>
 
           <div className="px-2 pb-2 sm:px-0 sm:pb-0">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
               <Icon name="star" className="size-3.5" />
-              Desenvolvimento de software
+              {categoryLabels[project.category]}
             </p>
             <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">{project.title}</h3>
             <p className="mt-2 text-sm text-zinc-400">
-              {project.label} · {project.client}
+              {project.client}
             </p>
             <p className="mt-5 leading-relaxed">{project.description ?? project.summary}</p>
 
@@ -62,7 +62,7 @@ export default function FeaturedProject({ project, onOpen }: Props) {
 
             {project.features && project.features.length > 0 && (
               <ul className="mt-6 space-y-2.5 text-sm">
-                {project.features.map((f) => (
+                {project.features.slice(0, 3).map((f) => (
                   <li key={f} className="flex gap-2.5">
                     <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent" />
                     {f}

@@ -6,7 +6,6 @@
 
   /* Cor de destaque: troque aqui e o site inteiro acompanha */
   --color-accent: #6ee7b7;
-  --color-accent-dim: #34d399;
 
   --color-ink-950: #08090b;
   --color-ink-900: #0d0e11;
@@ -55,22 +54,16 @@
     transform: translateY(-4px);
     border-color: rgb(255 255 255 / 0.16);
   }
-  .text-gradient {
-    background: linear-gradient(180deg, #fafafa 20%, #8a8f98);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
 }
 
 /* Animação de entrada ao rolar */
-.reveal {
+.reveal.reveal-pending {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--delay, 0ms);
 }
-.reveal.is-visible {
+.reveal.reveal-pending:is(.is-visible, :focus-within) {
   opacity: 1;
   transform: none;
 }
@@ -118,7 +111,7 @@ dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal, .animate-fade-up { opacity: 1; transform: none; }
+  .reveal.reveal-pending, .animate-fade-up { opacity: 1; transform: none; }
 }
 
 /* ---------- Reformulação ---------- */
@@ -157,27 +150,15 @@ dialog::backdrop {
 dialog[open] { animation: modal-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 dialog[open]::backdrop { animation: backdrop-in 0.35s ease; }
 
-/* Linha fina com brilho no topo das seções */
-.hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.1), transparent);
-}
-
-/* Esconde a barra de rolagem dos filtros no celular */
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
-/* ---------- Trajetória ---------- */
+/* Cards de formação */
 .tj-card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .3s ease; }
-.tj-glow { opacity: 0; transition: opacity .4s ease; }
 .tj-icon { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
 @media (hover: hover) {
   .tj-card:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--color-accent) 28%, transparent); box-shadow: 0 18px 40px -24px rgb(0 0 0 / .8); }
-  .tj-card:hover .tj-glow { opacity: 1; }
   .tj-card:hover .tj-icon { transform: translateY(-2px) rotate(-6deg); border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tj-card, .tj-icon, .tj-glow { transition: none; }
+  .tj-card, .tj-icon { transition: none; }
   .tj-card:hover, .tj-card:hover .tj-icon { transform: none; }
 }
 
@@ -187,4 +168,10 @@ dialog[open]::backdrop { animation: backdrop-in 0.35s ease; }
 @media (hover: hover) {
   .skill-chip:hover { border-color: rgb(255 255 255 / 0.18); background-color: rgb(255 255 255 / 0.03); }
   .skill-chip:hover .skill-icon { color: var(--brand, currentColor); }
+}
+
+/* O conteúdo atrás de uma sobreposição aberta não deve rolar. */
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.99rem) {
+  body:has(#menu-mobile[data-open="true"]) { overflow: hidden; }
 }

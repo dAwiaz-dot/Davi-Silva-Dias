@@ -20,7 +20,7 @@ export default function Contact() {
               Vamos conversar?
             </h2>
             <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed sm:text-lg">
-              Estou aberto a oportunidades de estágio, desenvolvimento de software e projetos em tecnologia.
+              Para conversar sobre oportunidades em tecnologia ou sobre um projeto web, entre em contato por e-mail ou LinkedIn.
             </p>
 
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">

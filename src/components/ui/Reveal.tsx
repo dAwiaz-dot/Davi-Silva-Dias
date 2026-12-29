@@ -13,7 +13,7 @@ export default function Reveal({ children, as: Tag = 'div', delay = 0, className
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -24,7 +24,11 @@ export default function Reveal({ children, as: Tag = 'div', delay = 0, className
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     )
     observer.observe(el)
-    return () => observer.disconnect()
+    el.classList.add('reveal-pending')
+    return () => {
+      observer.disconnect()
+      el.classList.remove('reveal-pending')
+    }
   }, [])
 
   return (

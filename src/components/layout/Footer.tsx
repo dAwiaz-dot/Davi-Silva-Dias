@@ -13,7 +13,7 @@ export default function Footer() {
       </div>
       <div className="container-page mt-10 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.
+          © {profile.name}
         </p>
         <a href="#inicio" className="transition-colors hover:text-zinc-300">
           Voltar ao topo ↑

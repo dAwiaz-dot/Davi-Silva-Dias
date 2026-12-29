@@ -4,10 +4,9 @@ import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import About from './components/sections/About'
 import Skills from './components/sections/Skills'
-import Timeline from './components/sections/Timeline'
+import Education from './components/sections/Education'
 import Contact from './components/sections/Contact'
 
-/** Ordem pensada para recrutadores: quem é → sobre → projetos → habilidades → trajetória → contato. */
 export default function App() {
   return (
     <>
@@ -18,12 +17,12 @@ export default function App() {
         Pular para o conteúdo
       </a>
       <Navbar />
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />
         <Skills />
-        <Timeline />
+        <Education />
         <Contact />
       </main>
       <Footer />

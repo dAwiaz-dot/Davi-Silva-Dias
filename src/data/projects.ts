@@ -7,19 +7,22 @@
  * Galeria: lista de imagens que aparecem no case do projeto.
  * Campo vazio ou ausente = não aparece no site.
  */
-export type Category = 'sistemas' | 'sites' | 'trafego'
-
-export const categoryLabels: Record<Category, string> = {
-  sistemas: 'Sistemas',
-  sites: 'Sites',
-  trafego: 'Tráfego & Marketing',
+export const categoryLabels = {
+  sistemas: 'Sistemas e aplicações',
+  web: 'Desenvolvimento web',
+  academicos: 'Projetos acadêmicos',
+  pessoais: 'Projetos pessoais',
 }
+
+export type Category = keyof typeof categoryLabels
 
 export interface GalleryImage {
   src: string
   alt: string
-  /** 'square' para criativos 1:1, 'wide' para telas. Padrão: 'wide'. */
   shape?: 'square' | 'wide'
+  caption?: string
+  width?: number
+  height?: number
 }
 
 export interface Project {
@@ -28,7 +31,7 @@ export interface Project {
   title: string
   /** Linha curta abaixo do nome (tipo de negócio, cidade). */
   client: string
-  categories: Category[]
+  category: Category
   /** Meu papel no projeto (o que EU fiz). */
   role?: string
   /** Rótulo da categoria no card, ex.: 'Desenvolvimento de Software'. */
@@ -43,11 +46,15 @@ export interface Project {
   features?: string[]
   /** Itens em estudo/desenvolvimento. */
   inDevelopment?: string[]
+  challenges?: string[]
+  lessons?: string[]
+  nextSteps?: string[]
   tech: string[]
   status?: string
   year?: string
   image: string
   imageAlt: string
+  imageCaption?: string
   /** Domínio mostrado na barra do navegador da imagem. */
   domain?: string
   gallery?: GalleryImage[]
@@ -65,31 +72,58 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'programa-loja',
-    title: 'Nana Modas',
-    client: 'Nana Modas · loja de roupas da família',
+    title: 'Naná Modas · Sistema de gestão',
+    client: 'Naná Modas · loja de roupas da família',
     role: 'Desenvolvimento e manutenção do sistema',
-    categories: ['sistemas'],
+    category: 'sistemas',
     label: 'Desenvolvimento de Software',
-    summary: 'Sistema de gestão desenvolvido para a operação do dia a dia de uma loja de roupas.',
-    description:
-      'Sistema de gestão desenvolvido para a Nana Modas, loja de roupas da minha família. O próprio sistema serve as páginas web da loja, e sigo mantendo e evoluindo o projeto.',
-    problem: 'A loja precisava modernizar a gestão e o atendimento aos clientes.',
+    summary: 'Painel de produtos e estoque, ponto de venda e loja online integrados em um sistema em C# e .NET.',
+    description: 'Desenvolvi e mantenho o sistema da Naná Modas, loja de roupas da minha família. O painel atende a operação da loja física, e a mesma aplicação serve as páginas da loja online.',
+    problem: 'O atendimento no balcão, o controle das peças e o catálogo online precisavam compartilhar as informações de produto e estoque.',
+    goal: 'Centralizar os cadastros, acompanhar o estoque por variação e usar os mesmos dados no atendimento presencial e online.',
     features: [
-      'Páginas web servidas pelo próprio sistema (.NET / wwwroot)',
-      'Impressão de etiquetas de produtos em impressora térmica ESC/POS de 58 mm via USB',
-      'Atendimento automatizado aos clientes pelo WhatsApp',
-      // TODO: adicionar outras funcionalidades
+      'Cadastro de produtos, categorias e variações por cor e tamanho.',
+      'Entradas, baixas e histórico de movimentações de estoque.',
+      'Ponto de venda para registrar vendas presenciais e emitir comprovantes.',
+      'Catálogo, sacola e pedidos online com baixa de estoque.',
+      'Geração de etiquetas de produto e impressão térmica. O projeto também teve integração de impressão ESC/POS por USB.',
     ],
-    tech: ['C#', '.NET', 'HTML', 'CSS', 'JavaScript', 'Git/GitHub', 'ESC/POS'],
+    challenges: [
+      'Relacionar o estoque de cada tamanho e cor às vendas no caixa e aos pedidos online.',
+      'Gerar códigos de barras legíveis e ajustar o layout ao formato físico da etiqueta.',
+    ],
+    lessons: [
+      'Modelar produtos e movimentações com C# e SQLite para manter o histórico de estoque.',
+      'Conectar telas em HTML, CSS e JavaScript às rotas da aplicação ASP.NET Core.',
+    ],
+    nextSteps: [
+      'Cobrir com testes os fluxos de venda, devolução e movimentação de estoque.',
+      'Melhorar a conferência de variações e a prévia da etiqueta antes de imprimir.',
+    ],
+    tech: ['C#', 'ASP.NET Core', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
     status: 'Em uso na loja · em evolução',
     year: '2026',
-    image: '/images/projetos/programa-loja.jpg',
-    imageAlt: 'Loja online da Nana Modas, servida pelo sistema da loja',
-    domain: 'nanamodas.com.br',
-    gallery: [], // TODO: prints do painel do sistema
+    image: '/images/projetos/nana-painel-demo.jpg',
+    imageAlt: 'Painel da Naná Modas com formulário de produto, preço, estoque e variações',
+    imageCaption: 'Painel em um ambiente local de demonstração.',
+    gallery: [
+      {
+        src: '/images/projetos/nana-etiquetas-demo.jpg',
+        alt: 'Prévia de duas etiquetas com nome e código de barras da Camiseta Demonstração',
+        caption: 'Etiquetas geradas no painel para um produto fictício.',
+        shape: 'wide',
+        width: 715,
+        height: 270,
+      },
+      {
+        src: '/images/projetos/programa-loja.jpg',
+        alt: 'Vitrine pública da Naná Modas servida pela aplicação',
+        caption: 'Vitrine online servida pelo mesmo sistema.',
+        shape: 'wide',
+      },
+    ],
     liveUrl: 'https://www.nanamodas.com.br',
     liveLabel: 'Ver loja online',
-    codeUrl: '', // opcional
     featured: true,
   },
   {
@@ -97,9 +131,9 @@ export const projects: Project[] = [
     title: 'Dr. Gutto',
     client: 'Cirurgião-dentista em Alfenas-MG',
     role: 'Site, criativos e gestão dos anúncios',
-    categories: ['sites', 'trafego'],
-    label: 'Site · Tráfego Pago & Anúncios',
-    summary: 'Site institucional da clínica e campanhas de anúncios para levar pacientes até o agendamento.',
+    category: 'web',
+    label: 'Site institucional',
+    summary: 'Site institucional da clínica com apresentação de tratamentos e acesso ao agendamento pelo WhatsApp.',
     description:
       'Desenvolvi o site institucional da clínica do Dr. Gutto Jordão Vilhena e fiz a gestão dos anúncios: copy, criativos, publicação e acompanhamento das campanhas. Também escrevi os textos da página de vendas no Facebook.',
     goal: 'Levar pacientes interessados em implantes dentários até o agendamento pelo WhatsApp.',
@@ -133,7 +167,7 @@ export const projects: Project[] = [
     title: 'Du Bebidas',
     client: 'Adega em Alfenas-MG',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Site · Pedidos online',
     summary: 'Site com catálogo, pedidos online e painel administrativo para a gestão da adega.',
     goal: 'Receber pedidos pela internet e organizar a gestão da loja num só lugar.',
@@ -151,7 +185,7 @@ export const projects: Project[] = [
     title: 'Mac Climatização',
     client: 'Ar-condicionado em Alfenas-MG',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Site institucional',
     summary: 'Site institucional focado em levar o visitante direto ao pedido de orçamento.',
     goal: 'Transformar visitas em pedidos de orçamento pelo WhatsApp.',
@@ -169,7 +203,7 @@ export const projects: Project[] = [
     title: 'Dra. Jessica Daniela',
     client: 'Dentista em Varginha-MG',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Site institucional',
     summary: 'Site para consultório odontológico especializado em facetas e harmonização.',
     features: ['Páginas de tratamentos', 'Casos e antes/depois', 'Agendamento pelo WhatsApp'],
@@ -186,7 +220,7 @@ export const projects: Project[] = [
     title: 'Dra. Bianca Pietrosante',
     client: 'Endodontista em São Bernardo do Campo-SP',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Landing page',
     summary: 'Landing page para dentista especialista em tratamento de canal.',
     features: ['Tratamentos e avaliações', 'Localização do consultório', 'Agendamento pelo WhatsApp'],
@@ -203,7 +237,7 @@ export const projects: Project[] = [
     title: 'Andréa Malta',
     client: 'Nutricionista em Campinas-SP',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Site institucional',
     summary: 'Site para nutricionista com atendimento presencial e online.',
     features: ['Apresentação dos atendimentos', 'Agendamento de avaliação'],
@@ -225,7 +259,7 @@ export const projects: Project[] = [
     title: 'Nome do cliente',
     client: 'Tipo de negócio em Cidade-UF',
     role: 'Desenvolvimento do site',
-    categories: ['sites'],
+    category: 'web',
     label: 'Site institucional',
     summary: 'Uma frase sobre o projeto.',
     goal: 'Qual problema o site resolve.',
@@ -243,7 +277,7 @@ export const projects: Project[] = [
     title: 'Nome do sistema',
     client: 'Para quem é',
     role: 'Desenvolvimento do site',
-    categories: ['sistemas'],
+    category: 'sistemas',
     label: 'Desenvolvimento de Software',
     summary: 'O que o sistema faz, em uma frase.',
     problem: 'Que problema ele resolve.',
@@ -260,7 +294,3 @@ export const projects: Project[] = [
 
 export const visibleProjects = projects.filter((p) => !p.hidden)
 export const featuredProject = visibleProjects.find((p) => p.featured)
-export const gridProjects = visibleProjects.filter((p) => !p.featured)
-
-/** Linha "Negócios com os quais já trabalhei" (somente texto). */
-export const clients = ['Nana Modas', 'Dr. Gutto', 'Du Bebidas', 'Mac Climatização', 'Dra. Jessica Daniela', 'Dra. Bianca Pietrosante', 'Andréa Malta']

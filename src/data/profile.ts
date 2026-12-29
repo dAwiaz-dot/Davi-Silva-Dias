@@ -6,17 +6,18 @@
 export const profile = {
   name: 'Davi Silva Dias',
   firstName: 'Davi',
-  role: 'Estudante de Ciência da Computação | Desenvolvimento de Software',
+  role: 'Estudante de Ciência da Computação | Desenvolvedor de Software em Formação',
   /** Versão curta (rodapé, selos). */
   roleShort: 'Estudante de Ciência da Computação',
   city: 'Alfenas, MG',
   country: 'Brasil',
 
   /** Selo no topo da primeira tela. Vazio = some. */
-  availability: 'Aberto a oportunidades de estágio',
+  availability: '',
 
   /** Foto vertical da primeira tela. Vazio = monograma "DS" no lugar. */
   photo: '/images/davi.jpg',
+  photoSmall: '/images/davi-480.jpg',
   /** Foto da seção "Sobre" (pode ser horizontal). Vazio = usa a mesma de cima. */
   photoAbout: '/images/davi-escritorio.jpg',
   /** Ponto da foto que fica sempre visível no recorte (CSS object-position). */
@@ -31,27 +32,17 @@ export const profile = {
   resume: '/curriculo.pdf',
 
   /** Primeira tela */
-  description: 'Construo projetos e soluções digitais enquanto desenvolvo minhas habilidades em programação e desenvolvimento de software.',
+  headline: 'Transformando conhecimento em soluções reais.',
+  description: 'Estudante do 3º semestre de Ciência da Computação na Unifenas, com experiência prática em desenvolvimento web, programação e criação de soluções digitais para pequenos negócios. Busco aprimorar meus conhecimentos por meio de projetos reais e novos desafios.',
 
   /** Provas rápidas abaixo dos botões (somente fatos). */
   highlights: ['3º semestre de Ciência da Computação', 'Sistema em C# em uso numa loja', 'Sites desenvolvidos para clientes reais'],
 
   /** Seção "Sobre mim" */
   about: [
-    'Sou o Davi, de Alfenas-MG, e estou no 3º semestre de Ciência da Computação na Unifenas. O que me puxa para a área é o desenvolvimento de software: pegar um problema real e transformar em algo que funciona.',
-    'Boa parte do que sei veio da prática. Desenvolvi e mantenho o sistema de gestão da loja da minha família, em C# / .NET, e fiz sites para clínicas, comércio local e prestadores de serviço.',
-    'Hoje estou aprofundando os fundamentos de programação, principalmente em C#, e uso ferramentas de IA como apoio no dia a dia para estudar, testar ideias e desenvolver com mais agilidade.',
-  ],
-
-  /** Números da seção Sobre — só dados reais. `value` vazio esconde o item. */
-  stats: [
-    { value: '3º', label: 'semestre de Ciência da Computação' },
-    { value: '1', label: 'sistema em C# em uso numa loja' },
-  ],
-
-  facts: [
-    { label: 'Formação', value: 'Ciência da Computação · Unifenas' },
-    { label: 'Base', value: 'Alfenas, MG' },
-    { label: 'Foco', value: 'Desenvolvimento de software' },
+    'Sou Davi Silva Dias, de Alfenas-MG. Na faculdade, estudo programação e desenvolvimento de software e aplico o que aprendo em sites e aplicações web para pequenos negócios.',
+    'Desenvolvi e mantenho o sistema de gestão da loja de roupas da minha família, em C# e .NET. Também fiz sites para clínicas, comércios e prestadores de serviços, com soluções que vão de agendamento a pedidos online.',
+    'Hoje estudo programação orientada a objetos, bancos de dados e tecnologias web para entender melhor como projetar e manter esses sistemas.',
+    'Utilizo ferramentas de inteligência artificial como apoio aos estudos, à pesquisa técnica, à documentação e ao desenvolvimento de projetos, buscando compreender, revisar e validar as soluções implementadas.',
   ],
 }
